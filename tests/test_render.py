@@ -112,3 +112,54 @@ def test_beats_transitions_and_colour_fields(beats_html):
     assert info["scenes"][-1]["dur"] == 3
     assert info["drop"] == info["scenes"][2]["start"]
     assert max_diff(shots[0], shots[4]) <= 3 and max_diff(shots[1], shots[3]) <= 3 and max_diff(shots[2], shots[5]) <= 3
+
+
+def test_captions_follow_the_words(tmp_path):
+    d = tmp_path / "cap"
+    d.mkdir()
+    script = {"format": "vertical", "captions": [[1, 3, "One two three four"], {"w": "Five", "t": 4, "e": 4.5}],
+              "scenes": [{"type": "title", "text": "A"}, {"type": "title", "text": "B", "bg": "primary"}]}
+    (d / "video.json").write_text(json.dumps(script), encoding="utf-8")
+    h = build(d)
+
+    async def go():
+        errors = []
+        pw, nav, page, srv, info = await _open(h, errors)
+        out = {}
+        for t in (.5, 1.2, 4.2):
+            await page.evaluate("t => window.vmSeek(t)", t)
+            out[t] = await page.evaluate("""() => [...document.querySelectorAll('.vm-cap-line')]
+              .filter(l => getComputedStyle(l).opacity > .5).map(l => l.textContent.trim())""")
+        await nav.close(); await pw.stop(); srv.close()
+        return errors, out
+    errors, out = run(go())
+    assert not errors, errors
+    assert out[.5] == [] and out[1.2] == ["One two three four"] and out[4.2] == ["Five"]
+
+
+def test_charts_3d_logo_and_particles_render(tmp_path):
+    d = tmp_path / "eco"
+    d.mkdir()
+    script = {"format": "square", "scenes": [
+        {"type": "chart", "items": [["A", 1], ["B", 3]], "fx": "confetti"},
+        {"type": "chart", "kind": "line", "items": [["A", 1], ["B", 3], ["C", 2]]},
+        {"type": "chart", "kind": "donut", "items": [["A", 1], ["B", 3]], "fx": "snow"},
+        {"type": "logo3d", "text": "Hi"}]}
+    (d / "video.json").write_text(json.dumps(script), encoding="utf-8")
+    h = build(d)
+
+    async def go():
+        errors = []
+        pw, nav, page, srv, info = await _open(h, errors)
+        shots = []
+        for t in (1.5, 1.5, 2.6):
+            await page.evaluate("t => window.vmSeek(t)", t)
+            shots.append(await page.screenshot(type="png"))
+        bars = await page.evaluate("[...document.querySelectorAll('.vm-bar rect')].map(r => r.style.transform)")
+        await nav.close(); await pw.stop(); srv.close()
+        return errors, shots, bars
+    errors, shots, bars = run(go())
+    assert not errors, errors
+    assert max_diff(shots[0], shots[1]) <= 3, "particles are seeded: the same second draws the same frame"
+    assert max_diff(shots[0], shots[2]) > 30
+    assert len(bars) == 2

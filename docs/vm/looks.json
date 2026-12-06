@@ -1,0 +1,62 @@
+{
+ "editorial": {
+  "description": "Magazine: a big serif, italic accents, left-aligned type, thin rules and no glow. For fashion, food, architecture and anything premium.",
+  "theme": {
+   "fontDisplay": "Instrument Serif",
+   "displayWeight": 400,
+   "emphasis": "italic",
+   "backdrop": "none",
+   "grain": true
+  },
+  "css": "/* look: editorial */\n.vm-look-editorial .vm-cam { align-items: flex-start; text-align: left; padding-left: 110px; padding-right: 110px; }\n.vm-look-editorial .vm-head { align-items: flex-start; }\n.vm-look-editorial .vm-title { font-size: 150px; line-height: .98; letter-spacing: -.015em; }\n.vm-look-editorial .vm-title em, .vm-look-editorial .vm-kinetic em { color: var(--text); font-style: italic; }\n.vm-look-editorial .vm-label { font: 500 24px var(--f-mono); letter-spacing: .18em; color: var(--muted); padding: 0 0 22px; border-bottom: 2px solid color-mix(in srgb, var(--text) 30%, transparent); min-width: 340px; }\n.vm-look-editorial .vm-sub { font-size: 38px; color: var(--muted); }\n.vm-look-editorial mark.vm-pill { background-color: transparent; color: var(--text); background-image: linear-gradient(var(--accent), var(--accent)); background-size: 100% 8px; background-position: 0 92%; background-repeat: no-repeat; border-radius: 0; font-style: italic; }\n.vm-look-editorial .vm-action { border-radius: 0; background: transparent; color: var(--text); border: 2px solid var(--text); font-family: var(--f-mono); letter-spacing: .08em; }\n.vm-look-editorial .vm-chat, .vm-look-editorial .vm-code, .vm-look-editorial .vm-block { border-radius: 6px; }\n"
+ },
+ "brutalist": {
+  "description": "Raw and loud: heavy grotesk in capitals, hard edges, thick outlines and offset shadows. For streetwear, music, events and agencies.",
+  "theme": {
+   "fontDisplay": "Archivo Black",
+   "displayWeight": 400,
+   "backdrop": "none",
+   "grain": false,
+   "vignette": false
+  },
+  "css": "/* look: brutalist */\n.vm-look-brutalist .vm-title, .vm-look-brutalist .vm-kinetic, .vm-look-brutalist .vm-pwt, .vm-look-brutalist .vm-mq-title { text-transform: uppercase; letter-spacing: -.02em; line-height: .95; }\n.vm-look-brutalist .vm-label { font: 700 26px var(--f-mono); letter-spacing: .06em; background: var(--text); color: var(--bg); padding: 10px 18px; }\n.vm-look-brutalist mark.vm-pill { border-radius: 0; box-shadow: .06em .06em 0 var(--text); }\n.vm-look-brutalist .vm-chat, .vm-look-brutalist .vm-code, .vm-look-brutalist .vm-block, .vm-look-brutalist .vm-phone, .vm-look-brutalist .vm-laptop, .vm-look-brutalist .vm-sc-screen {\n  border-radius: 0 !important; border: 6px solid var(--text); box-shadow: 18px 18px 0 var(--text) !important; }\n.vm-look-brutalist .vm-action { border-radius: 0; border: 6px solid var(--text); box-shadow: 12px 12px 0 var(--text); text-transform: uppercase; font-weight: 800; }\n.vm-look-brutalist .vm-items li, .vm-look-brutalist .vm-steps li { border-top: 4px solid var(--text); padding-top: 22px; }\n"
+ },
+ "retro": {
+  "description": "Seventies warmth: a soft chunky serif, a stacked offset shadow under the titles, rounded shapes and heavy grain. For cafés, bakeries, barbers and vintage shops.",
+  "theme": {
+   "fontDisplay": "Fraunces",
+   "displayWeight": 800,
+   "backdrop": "none",
+   "grain": true
+  },
+  "css": "/* look: retro */\n.vm-look-retro #vm-grain { opacity: .16; mix-blend-mode: multiply; }\n.vm-look-retro .vm-title, .vm-look-retro .vm-kinetic, .vm-look-retro .vm-pwt { letter-spacing: -.02em;\n  text-shadow: .045em .045em 0 var(--primary), .09em .09em 0 color-mix(in srgb, var(--accent) 80%, var(--bg)); }\n.vm-look-retro .vm-has-bg .vm-title, .vm-look-retro .vm-has-bg .vm-kinetic, .vm-look-retro .vm-has-bg .vm-pwt { text-shadow: .05em .05em 0 color-mix(in srgb, var(--bg) 55%, #000); }\n.vm-look-retro .vm-label { font-weight: 700; letter-spacing: .22em; border: 3px solid currentColor; border-radius: 999px; padding: 10px 26px; }\n.vm-look-retro mark.vm-pill { border-radius: .5em; }\n.vm-look-retro .vm-chat, .vm-look-retro .vm-code, .vm-look-retro .vm-block { border-radius: 56px; }\n.vm-look-retro #vm-stage::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 4;\n  background: radial-gradient(ellipse at center, transparent 55%, rgba(60,30,10,.28)); mix-blend-mode: multiply; }\n"
+ },
+ "glass": {
+  "description": "Frosted glass over soft colour: translucent cards with blur and a thin bright edge. For apps, fintech, tech and wellness.",
+  "theme": {
+   "backdrop": "aurora",
+   "grain": false
+  },
+  "css": "/* look: glass */\n.vm-look-glass .vm-chat, .vm-look-glass .vm-code, .vm-look-glass .vm-block, .vm-look-glass .vm-items li, .vm-look-glass .vm-steps li {\n  background: color-mix(in srgb, var(--text) 9%, transparent) !important; backdrop-filter: blur(28px) saturate(1.4); -webkit-backdrop-filter: blur(28px) saturate(1.4);\n  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--text) 22%, transparent), 0 30px 80px rgba(0,0,0,.25) !important; border-radius: 40px; }\n.vm-look-glass .vm-items li, .vm-look-glass .vm-steps li { padding: 30px 36px; }\n.vm-look-glass .vm-label { background: color-mix(in srgb, var(--text) 12%, transparent); border-radius: 999px; padding: 12px 28px; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--text) 20%, transparent); }\n.vm-look-glass .vm-action { background: color-mix(in srgb, var(--text) 16%, transparent); color: var(--text); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--text) 35%, transparent); backdrop-filter: blur(20px); }\n.vm-look-glass #vm-backdrop.vm-bd-aurora { opacity: 1; }\n"
+ },
+ "minimal": {
+  "description": "Quiet and expensive: no glow, no grain, medium weights, lots of air and small spaced labels. For architecture, real estate, beauty and consulting.",
+  "theme": {
+   "displayWeight": 600,
+   "backdrop": "none",
+   "grain": false,
+   "vignette": false
+  },
+  "css": "/* look: minimal */\n.vm-look-minimal .vm-cam { padding-left: 140px; padding-right: 140px; gap: 56px; }\n.vm-look-minimal .vm-title { font-size: 104px; letter-spacing: -.035em; line-height: 1.04; }\n.vm-look-minimal .vm-title em, .vm-look-minimal .vm-kinetic em { color: var(--muted); }\n.vm-look-minimal .vm-label { font: 500 22px var(--f-body); letter-spacing: .42em; color: var(--muted); }\n.vm-look-minimal .vm-sub { font-size: 34px; font-weight: 400; color: var(--muted); }\n.vm-look-minimal .vm-action { background: transparent; color: var(--text); padding: 0 0 10px; border-radius: 0; border-bottom: 2px solid var(--text); font-weight: 500; }\n.vm-look-minimal .vm-chat, .vm-look-minimal .vm-code, .vm-look-minimal .vm-block { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--text) 14%, transparent) !important; }\n"
+ },
+ "y2k": {
+  "description": "Chrome and sparkle: metallic gradient titles, a wide display face and glowing edges. For parties, beauty, gaming and drops.",
+  "theme": {
+   "fontDisplay": "Syne",
+   "displayWeight": 800,
+   "backdrop": "aurora",
+   "grain": true
+  },
+  "css": "/* look: y2k */\n.vm-look-y2k .vm-title .vm-li, .vm-look-y2k .vm-kinetic .vm-word, .vm-look-y2k .vm-pwt {\n  background: linear-gradient(180deg, #FFFFFF 0%, #D9DEE8 38%, #7C8597 50%, #F4F6FA 62%, var(--accent) 100%);\n  -webkit-background-clip: text; background-clip: text; color: transparent !important;\n  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--accent) 55%, transparent)); }\n.vm-look-y2k .vm-title em, .vm-look-y2k .vm-kinetic em { color: transparent; }\n.vm-look-y2k .vm-title, .vm-look-y2k .vm-kinetic { letter-spacing: -.01em; text-transform: lowercase; }\n.vm-look-y2k .vm-title:not(.vm-fill) { font-size: 108px; }\n.vm-look-y2k .vm-label { border-radius: 999px; padding: 10px 26px; background: linear-gradient(90deg, var(--primary), var(--accent)); color: var(--on-primary); letter-spacing: .14em; }\n.vm-look-y2k .vm-label::before, .vm-look-y2k .vm-label::after { content: ' ✦ '; }\n.vm-look-y2k .vm-chat, .vm-look-y2k .vm-code, .vm-look-y2k .vm-block { border-radius: 48px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 60%, transparent), 0 0 60px color-mix(in srgb, var(--accent) 35%, transparent) !important; }\n.vm-look-y2k .vm-action { background: linear-gradient(90deg, var(--primary), var(--accent)); box-shadow: 0 0 40px color-mix(in srgb, var(--accent) 50%, transparent); }\n"
+ }
+}

@@ -10,7 +10,10 @@ made with Vectyo Motion, but you may not use the Vectyo name or logos to represe
 your own products or services, or in a way that suggests endorsement by Vectyo.
 To use the engine for your own brand, pick another theme or set your own "brand".
 
-The sample brands in examples/ (Lumbre, Orbit, shipit, Brasa, Studio) are fictional.
+The sample brands in examples/ and vectyo_motion/packs/ are fictional.
 
-GSAP is loaded at runtime from its CDN and is distributed under its own license:
-https://gsap.com/standard-license/
+The animation core (vectyo_motion/runtime/anim.js) is part of this project and MIT licensed.
+Optional components are fetched only when a video uses them and keep their own licenses:
+lottie-web (MIT, https://github.com/airbnb/lottie-web) for "lottie" scenes, icons from
+Iconify (each icon set has its own open license, https://icon-sets.iconify.design),
+and stock media from Pexels (https://www.pexels.com/license/).

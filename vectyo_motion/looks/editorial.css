@@ -1,0 +1,10 @@
+/* look: editorial */
+.vm-look-editorial .vm-cam { align-items: flex-start; text-align: left; padding-left: 110px; padding-right: 110px; }
+.vm-look-editorial .vm-head { align-items: flex-start; }
+.vm-look-editorial .vm-title { font-size: 150px; line-height: .98; letter-spacing: -.015em; }
+.vm-look-editorial .vm-title em, .vm-look-editorial .vm-kinetic em { color: var(--text); font-style: italic; }
+.vm-look-editorial .vm-label { font: 500 24px var(--f-mono); letter-spacing: .18em; color: var(--muted); padding: 0 0 22px; border-bottom: 2px solid color-mix(in srgb, var(--text) 30%, transparent); min-width: 340px; }
+.vm-look-editorial .vm-sub { font-size: 38px; color: var(--muted); }
+.vm-look-editorial mark.vm-pill { background-color: transparent; color: var(--text); background-image: linear-gradient(var(--accent), var(--accent)); background-size: 100% 8px; background-position: 0 92%; background-repeat: no-repeat; border-radius: 0; font-style: italic; }
+.vm-look-editorial .vm-action { border-radius: 0; background: transparent; color: var(--text); border: 2px solid var(--text); font-family: var(--f-mono); letter-spacing: .08em; }
+.vm-look-editorial .vm-chat, .vm-look-editorial .vm-code, .vm-look-editorial .vm-block { border-radius: 6px; }

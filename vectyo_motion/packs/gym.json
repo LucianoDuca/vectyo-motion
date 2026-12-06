@@ -1,0 +1,67 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LucianoDuca/vectyo-motion/main/schema/video.schema.json",
+  "_pack": "Gym or trainer: the hook, the program, the numbers and the free first class. Loud, fast, on the drop.",
+  "title": "Pulso — first class free",
+  "theme": "neon",
+  "look": "brutalist",
+  "bpm": 128,
+  "transition": "cut",
+  "progress": true,
+  "brand": {
+    "name": "PULSO",
+    "tagline": "training club",
+    "signature": "A sample brand made with Vectyo Motion"
+  },
+  "scenes": [
+    {
+      "type": "punch",
+      "text": "No *excuses*. Just *reps*.",
+      "bgs": [
+        "base",
+        "primary",
+        "base",
+        "white"
+      ]
+    },
+    {
+      "type": "kinetic",
+      "text": "Train *with* people who *show up*"
+    },
+    {
+      "type": "steps",
+      "title": "Your first *month*",
+      "items": [
+        [
+          "Week 1",
+          "assessment and technique"
+        ],
+        [
+          "Weeks 2–3",
+          "strength and conditioning"
+        ],
+        [
+          "Week 4",
+          "your own plan"
+        ]
+      ],
+      "transition": "whip"
+    },
+    {
+      "type": "marquee",
+      "rows": [
+        "STRENGTH · HIIT · MOBILITY",
+        "6 AM TO 10 PM",
+        "STRENGTH · HIIT · MOBILITY"
+      ],
+      "text": "First class *free*",
+      "drop": true
+    },
+    {
+      "type": "outro",
+      "text": "Start\n*Monday*",
+      "action": "Claim your class",
+      "transition": "flash"
+    }
+  ],
+  "format": "vertical"
+}

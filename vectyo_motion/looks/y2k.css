@@ -1,0 +1,12 @@
+/* look: y2k */
+.vm-look-y2k .vm-title .vm-li, .vm-look-y2k .vm-kinetic .vm-word, .vm-look-y2k .vm-pwt {
+  background: linear-gradient(180deg, #FFFFFF 0%, #D9DEE8 38%, #7C8597 50%, #F4F6FA 62%, var(--accent) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent !important;
+  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--accent) 55%, transparent)); }
+.vm-look-y2k .vm-title em, .vm-look-y2k .vm-kinetic em { color: transparent; }
+.vm-look-y2k .vm-title, .vm-look-y2k .vm-kinetic { letter-spacing: -.01em; text-transform: lowercase; }
+.vm-look-y2k .vm-title:not(.vm-fill) { font-size: 108px; }
+.vm-look-y2k .vm-label { border-radius: 999px; padding: 10px 26px; background: linear-gradient(90deg, var(--primary), var(--accent)); color: var(--on-primary); letter-spacing: .14em; }
+.vm-look-y2k .vm-label::before, .vm-look-y2k .vm-label::after { content: ' ✦ '; }
+.vm-look-y2k .vm-chat, .vm-look-y2k .vm-code, .vm-look-y2k .vm-block { border-radius: 48px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 60%, transparent), 0 0 60px color-mix(in srgb, var(--accent) 35%, transparent) !important; }
+.vm-look-y2k .vm-action { background: linear-gradient(90deg, var(--primary), var(--accent)); box-shadow: 0 0 40px color-mix(in srgb, var(--accent) 50%, transparent); }

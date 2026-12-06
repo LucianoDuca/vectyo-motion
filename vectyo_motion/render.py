@@ -70,7 +70,49 @@ async def _open(html: pathlib.Path, errors: list):
     return pw, nav, page, srv, info
 
 
-async def _frames(html, times, out):
+GRADES = {
+    "warm": "colorbalance=rs=.06:gs=.02:bs=-.06:rm=.04:bm=-.04,eq=saturation=1.08",
+    "cool": "colorbalance=rs=-.05:bs=.07:rm=-.02:bm=.04,eq=saturation=1.02",
+    "film": "eq=contrast=1.06:saturation=.9,colorbalance=rs=.03:bs=-.03:rh=.03:bh=-.04,noise=alls=7:allf=t,vignette=PI/5",
+    "vivid": "eq=saturation=1.28:contrast=1.05",
+    "bw": "hue=s=0,eq=contrast=1.1",
+    "matte": "curves=all='0/0.06 1/0.95',eq=saturation=.9",
+}
+
+
+def grade_filter(grade, folder: pathlib.Path):
+    """ffmpeg filter for a "grade": a preset name or your own .cube LUT."""
+    if not grade:
+        return None
+    if grade in GRADES:
+        return GRADES[grade]
+    lut = (folder / grade).resolve()
+    if lut.suffix.lower() == ".cube" and lut.exists():
+        path = lut.as_posix().replace(":", "\\:").replace("'", "")
+        return f"lut3d=file='{path}'"
+    raise ValueError(f"Unknown grade {grade!r}: use one of {', '.join(GRADES)} or a .cube file")
+
+
+# where Instagram, TikTok and Shorts draw their own buttons and captions over a vertical video
+SAFE = {"top": 250, "bottom": 440, "right": 140, "right_from": 900}
+
+
+def _safe_overlay(im):
+    from PIL import Image, ImageDraw
+    w, h = im.size
+    if h <= w:
+        return im
+    k = h / 1920
+    ov = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(ov)
+    red = (255, 40, 60, 90)
+    d.rectangle([0, 0, w, SAFE["top"] * k], fill=red)
+    d.rectangle([0, h - SAFE["bottom"] * k, w, h], fill=red)
+    d.rectangle([w - SAFE["right"] * k, SAFE["right_from"] * k, w, h - SAFE["bottom"] * k], fill=red)
+    return Image.alpha_composite(im.convert("RGBA"), ov)
+
+
+async def _frames(html, times, out, safe=False):
     from PIL import Image, ImageDraw
     errors: list = []
     pw, nav, page, srv, info = await _open(html, errors)
@@ -79,7 +121,9 @@ async def _frames(html, times, out):
     shots = []
     for t in times:
         await page.evaluate("t => window.vmSeek(t)", t)
-        shots.append((t, Image.open(io.BytesIO(await page.screenshot(type="png")))))
+        await page.evaluate("window.vmSettle && window.vmSettle()")
+        im = Image.open(io.BytesIO(await page.screenshot(type="png")))
+        shots.append((t, _safe_overlay(im) if safe else im))
     await nav.close(); await pw.stop(); srv.close()
     w = 300 if info["width"] <= info["height"] else 480
     h = round(w * info["height"] / info["width"])
@@ -95,8 +139,8 @@ async def _frames(html, times, out):
     return info, errors
 
 
-def frames(html: pathlib.Path, times: list[float], out: pathlib.Path):
-    return asyncio.run(_frames(html, times, out))
+def frames(html: pathlib.Path, times: list[float], out: pathlib.Path, safe: bool = False):
+    return asyncio.run(_frames(html, times, out, safe))
 
 
 def _find(folder: pathlib.Path, name: str):
@@ -110,20 +154,43 @@ def _find(folder: pathlib.Path, name: str):
 def _mix(ff, silent, out, audio_dir, info):
     dur = info["duration"]
     inputs, filters, labels = [], [], []
-    music = _find(audio_dir, "music") if audio_dir.exists() else None
+    ext = info.get("music")
+    music = pathlib.Path(ext["file"]) if ext else (_find(audio_dir, "music") if audio_dir.exists() else None)
     if music:
-        inputs += ["-i", str(music)]
-        n = len(inputs) // 2
-        filters.append(f"[{n}:a]atrim=0:{dur},asetpts=N/SR/TB,afade=t=in:st=0:d=0.4,afade=t=out:st={max(0, dur - 1.6)}:d=1.6,volume=0.9[m]")
+        start = 0.0
+        if ext:
+            from .audio import music_start
+            start = float(ext["start"]) if ext.get("start") not in (None, "auto") else music_start(ext["analysis"], info.get("drop"))
+        vol = ext.get("volume", 0.9) if ext else 0.9
+        inputs += ["-ss", f"{start:.3f}", "-i", str(music)]
+        n = len([x for x in inputs if x == "-i"])
+        filters.append(f"[{n}:a]atrim=0:{dur},asetpts=N/SR/TB,afade=t=in:st=0:d=0.3,afade=t=out:st={max(0, dur - 1.6)}:d=1.6,volume={vol}[m0]")
+    voice = info.get("voice")
+    if voice:
+        inputs += ["-i", voice["file"]]
+        n = len([x for x in inputs if x == "-i"])
+        ms = int(float(voice.get("start", 0)) * 1000)
+        filters.append(f"[{n}:a]adelay={ms}|{ms},volume={voice.get('volume', 1.0)},apad=whole_dur={dur},atrim=0:{dur},asplit=2[v1][v2]")
+        labels.append("[v2]")
+        if music:
+            if voice.get("duck", True):
+                filters.append("[m0][v1]sidechaincompress=threshold=0.02:ratio=10:attack=20:release=400[m]")
+            else:
+                filters.append("[v1]anullsink;[m0]anull[m]")
+            labels.append("[m]")
+        else:
+            filters.append("[v1]anullsink")
+    elif music:
+        filters.append("[m0]anull[m]")
         labels.append("[m]")
     for i, c in enumerate(info.get("cues", [])):
         f = _find(audio_dir, c["type"]) if audio_dir.exists() else None
         if not f or c["t"] >= dur:
             continue
         inputs += ["-i", str(f)]
-        n = len(inputs) // 2
+        n = len([x for x in inputs if x == "-i"])
         ms = int(c["t"] * 1000)
-        filters.append(f"[{n}:a]adelay={ms}|{ms},volume={c.get('vol', 0.6)}[c{i}]")
+        filters.append(f"[{n}:a]adelay={ms}|{ms},volume={c.get('vol', 0.6) * (0.6 if voice else 1)}[c{i}]")
         labels.append(f"[c{i}]")
     if not labels:
         shutil.move(silent, out)
@@ -144,11 +211,13 @@ async def _export(html, out, fps, until, progress):
     total = round(dur * fps)
     ff = ffmpeg()
     silent = out.with_name(out.stem + ".silent.mp4")
+    vf = grade_filter(info.get("grade"), html.parent)
     proc = subprocess.Popen([ff, "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(fps), "-i", "-",
-                             "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "16", "-preset", "medium", "-r", str(fps),
+                             *(["-vf", vf] if vf else []), "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "16", "-preset", "medium", "-r", str(fps),
                              "-movflags", "+faststart", str(silent)], stdin=subprocess.PIPE)
     for i in range(total):
         await page.evaluate("t => window.vmSeek(t)", i / fps)
+        await page.evaluate("window.vmSettle && window.vmSettle()")
         proc.stdin.write(await page.screenshot(type="jpeg", quality=95))
         if progress:
             progress(i + 1, total)

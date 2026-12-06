@@ -1,0 +1,8 @@
+/* look: minimal */
+.vm-look-minimal .vm-cam { padding-left: 140px; padding-right: 140px; gap: 56px; }
+.vm-look-minimal .vm-title { font-size: 104px; letter-spacing: -.035em; line-height: 1.04; }
+.vm-look-minimal .vm-title em, .vm-look-minimal .vm-kinetic em { color: var(--muted); }
+.vm-look-minimal .vm-label { font: 500 22px var(--f-body); letter-spacing: .42em; color: var(--muted); }
+.vm-look-minimal .vm-sub { font-size: 34px; font-weight: 400; color: var(--muted); }
+.vm-look-minimal .vm-action { background: transparent; color: var(--text); padding: 0 0 10px; border-radius: 0; border-bottom: 2px solid var(--text); font-weight: 500; }
+.vm-look-minimal .vm-chat, .vm-look-minimal .vm-code, .vm-look-minimal .vm-block { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--text) 14%, transparent) !important; }

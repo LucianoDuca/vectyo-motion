@@ -1,0 +1,67 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LucianoDuca/vectyo-motion/main/schema/video.schema.json",
+  "_pack": "Software launch: the problem, the product on screen, the code and the call to try it. Clean and techy.",
+  "title": "Tally — launch",
+  "theme": "midnight",
+  "look": "glass",
+  "bpm": 118,
+  "transition": "zoom",
+  "progress": true,
+  "brand": {
+    "name": "Tally",
+    "tagline": "invoices on autopilot",
+    "signature": "A sample brand made with Vectyo Motion"
+  },
+  "scenes": [
+    {
+      "type": "punch",
+      "text": "Invoices? *Done.*",
+      "bgs": [
+        "base",
+        "primary"
+      ]
+    },
+    {
+      "type": "compare",
+      "title": "Your *Fridays*",
+      "before": {
+        "title": "Before",
+        "items": [
+          "Copying numbers into sheets",
+          "Chasing late payments"
+        ]
+      },
+      "after": {
+        "title": "With Tally",
+        "items": [
+          "Invoices send themselves",
+          "Reminders go out on time"
+        ]
+      }
+    },
+    {
+      "type": "code",
+      "title": "Or from your *code*",
+      "filename": "invoice.js",
+      "code": "await tally.invoice({\n  to: 'client@acme.dev',\n  amount: 1200,\n  remind: 'weekly'\n})"
+    },
+    {
+      "type": "stats",
+      "items": [
+        [
+          "3",
+          "minutes to set up",
+          "connect your bank and go"
+        ]
+      ],
+      "drop": true
+    },
+    {
+      "type": "outro",
+      "text": "Try it\n*free*",
+      "action": "tally.example",
+      "transition": "circle"
+    }
+  ],
+  "format": "vertical"
+}

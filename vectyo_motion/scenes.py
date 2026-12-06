@@ -6,6 +6,9 @@ SCENES = {
     "punch":   {"required": [],        "fields": "text or words, bgs, pace, wordBeats", "use": "One word per beat, filling the whole screen"},
     "marquee": {"required": ["rows"],  "fields": "rows, text", "use": "Giant tickers of text crossing the screen"},
     "showcase": {"required": ["items"], "fields": "label, title, subtitle, items [{video|image|html, caption, from}]", "use": "Phones and screens in 3D, playing other videos live"},
+    "chart":   {"required": ["items"], "fields": "label, title, kind (bar|line|donut), items [[label, value, shown]], unit, highlight, caption", "use": "Bar, line and donut charts that build up"},
+    "logo3d":  {"required": [],        "fields": "text, depth", "use": "Your logo as a solid 3D object that spins into place"},
+    "lottie":  {"required": ["src"],   "fields": "label, title, src (a Lottie .json), seconds, speed, loop, caption", "use": "A Lottie animation (LottieFiles), frame-exact"},
     "intro":   {"required": ["text"],  "fields": "label, text", "use": "Your logo, big, then the name of the idea"},
     "list":    {"required": ["items"], "fields": "label, title, items [[bold, detail]], style (\"bad\")", "use": "Benefits, problems, what is included"},
     "steps":   {"required": ["items"], "fields": "label, title, items [[step, detail]]", "use": "How it works in 2-4 steps"},
@@ -18,3 +21,5 @@ SCENES = {
     "logo":    {"required": [],        "fields": "text", "use": "Your logo, alone"},
     "outro":   {"required": [],        "fields": "label, text, subtitle, action", "use": "Call to action, logo and signature"},
 }
+
+FX = ["confetti", "sparkles", "snow", "bubbles", "dust"]

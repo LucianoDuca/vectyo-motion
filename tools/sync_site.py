@@ -9,14 +9,14 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from vectyo_motion.build import THEMES, font_link, resolve_theme  # noqa: E402
+from vectyo_motion.build import LOOKS, THEMES, available_looks, engine_js, font_link, resolve_theme  # noqa: E402
 
 OUT = ROOT / "docs" / "vm"
 
 
 def files():
     rt = ROOT / "vectyo_motion" / "runtime"
-    yield "engine.js", (rt / "engine.js").read_text(encoding="utf-8")
+    yield "engine.js", engine_js()
     yield "engine.css", (rt / "engine.css").read_text(encoding="utf-8")
     themes = {}
     for f in sorted(THEMES.glob("*.json")):
@@ -24,6 +24,10 @@ def files():
         t["_fonts"] = font_link(t)
         themes[f.stem] = t
     yield "themes.json", json.dumps(themes, ensure_ascii=False, indent=1)
+    looks = {}
+    for name, look in available_looks().items():
+        looks[name] = {**look, "css": (LOOKS / f"{name}.css").read_text(encoding="utf-8")}
+    yield "looks.json", json.dumps(looks, ensure_ascii=False, indent=1)
     examples = {}
     for d in sorted((ROOT / "examples").iterdir()):
         if (d / "video.json").exists():

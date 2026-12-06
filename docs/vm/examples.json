@@ -439,5 +439,98 @@
     "text": "made with Vectyo Motion"
    }
   ]
+ },
+ "07-bakery": {
+  "$schema": "https://raw.githubusercontent.com/LucianoDuca/vectyo-motion/main/schema/video.schema.json",
+  "title": "Miga — sourdough Saturdays",
+  "format": "vertical",
+  "theme": {
+   "extends": "sunset",
+   "primary": "#E2662B",
+   "accent": "#FFC98B",
+   "onPrimary": "#1A0E08"
+  },
+  "look": "retro",
+  "bpm": 104,
+  "transition": "cut",
+  "grade": "warm",
+  "progress": true,
+  "brand": {
+   "name": "MIGA",
+   "tagline": "bakery",
+   "signature": "A sample brand made with Vectyo Motion"
+  },
+  "scenes": [
+   {
+    "type": "punch",
+    "text": "Bread. *Real* bread.",
+    "bgs": [
+     "base",
+     "primary",
+     "base"
+    ]
+   },
+   {
+    "type": "title",
+    "label": "Miga bakery",
+    "text": "36 hours\nof ==patience==",
+    "fill": true,
+    "bg": "secondary",
+    "transition": "whip",
+    "fx": "dust"
+   },
+   {
+    "type": "chart",
+    "kind": "bar",
+    "label": "Loaves out of the oven",
+    "title": "Saturday *mornings*",
+    "items": [
+     [
+      "7 am",
+      40
+     ],
+     [
+      "9 am",
+      85
+     ],
+     [
+      "11 am",
+      120
+     ]
+    ],
+    "transition": "wipe"
+   },
+   {
+    "type": "steps",
+    "title": "Get *yours*",
+    "items": [
+     [
+      "Order by Friday",
+      "on the link"
+     ],
+     [
+      "Pick it up warm",
+      "from 7 am"
+     ],
+     [
+      "Bring the bag back",
+      "next loaf is 10% off"
+     ]
+    ]
+   },
+   {
+    "type": "logo3d",
+    "text": "Sold out by *noon*",
+    "fx": "confetti",
+    "drop": true,
+    "transition": "flash"
+   },
+   {
+    "type": "outro",
+    "text": "See you\n*Saturday*",
+    "action": "Order on the link",
+    "transition": "circle"
+   }
+  ]
  }
 }

@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LucianoDuca/vectyo-motion/main/schema/video.schema.json",
+  "_pack": "Real estate: one property, its numbers, the tour and the call to visit. Quiet and premium.",
+  "title": "Casa Lumen — for sale",
+  "theme": "paper",
+  "look": "minimal",
+  "bpm": 92,
+  "transition": "fade",
+  "progress": true,
+  "brand": {
+    "name": "NORTE",
+    "tagline": "propiedades",
+    "signature": "A sample brand made with Vectyo Motion"
+  },
+  "scenes": [
+    {
+      "type": "title",
+      "label": "Just listed",
+      "text": "Casa *Lumen*",
+      "subtitle": "Light from morning to sunset."
+    },
+    {
+      "type": "stats",
+      "label": "The house",
+      "items": [
+        [
+          "240",
+          "square metres",
+          "on a 600 m² plot"
+        ],
+        [
+          "4",
+          "bedrooms",
+          "two with their own bathroom"
+        ]
+      ]
+    },
+    {
+      "type": "list",
+      "title": "What you *get*",
+      "items": [
+        [
+          "South-facing garden",
+          "with a pool"
+        ],
+        [
+          "Open-plan kitchen",
+          "and a fireplace"
+        ],
+        [
+          "Garage for two",
+          "plus storage"
+        ]
+      ]
+    },
+    {
+      "type": "compare",
+      "title": "Why *now*",
+      "before": {
+        "title": "Renting",
+        "items": [
+          "Rising every year",
+          "Not yours"
+        ]
+      },
+      "after": {
+        "title": "Casa Lumen",
+        "items": [
+          "Fixed price",
+          "Yours, for good"
+        ]
+      }
+    },
+    {
+      "type": "outro",
+      "text": "Come and\n*see it*",
+      "action": "Book a visit"
+    }
+  ],
+  "format": "vertical"
+}

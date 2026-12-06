@@ -1,8 +1,174 @@
 /*!
+ * Vectyo Motion — animation core. MIT License.
+ *
+ * A tiny, seek-only tween engine. Videos are rendered frame by frame, so instead of playing in real time
+ * the timeline answers one question: "what does every property look like at second t?".
+ * For each element and property, the last tween that has started wins: before it ends it interpolates,
+ * after it ends it holds its final value, and before anything has started the first tween's "from" applies.
+ * That makes every frame a pure function of t: seeking back and forth always draws the same picture.
+ *
+ *   var tl = new VMA.Timeline({ ease: 'power3.out' });
+ *   tl.fromTo(el, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .7, stagger: .1 }, 1.2);
+ *   tl.set(el, { opacity: 0 }, 5);
+ *   tl.seek(3.4);
+ */
+(function (root) {
+  'use strict';
+
+  // ---------- easing ----------
+  function powerIn(n) { return function (p) { return Math.pow(p, n); }; }
+  var IN = {
+    none: function (p) { return p; },
+    linear: function (p) { return p; },
+    power0: function (p) { return p; },
+    power1: powerIn(2), power2: powerIn(3), power3: powerIn(4), power4: powerIn(5),
+    quad: powerIn(2), cubic: powerIn(3), quart: powerIn(4), quint: powerIn(5),
+    sine: function (p) { return 1 - Math.cos(p * Math.PI / 2); },
+    expo: function (p) { return p === 0 ? 0 : Math.pow(2, 10 * (p - 1)); },
+    circ: function (p) { return 1 - Math.sqrt(1 - p * p); },
+  };
+  function back(s) { s = s == null ? 1.70158 : s; return function (p) { return p * p * ((s + 1) * p - s); }; }
+  function elasticOut(a, period) {
+    a = Math.max(1, a == null ? 1 : a); period = period || .3;
+    var s = period / (2 * Math.PI) * Math.asin(1 / a);
+    return function (p) { return p === 0 || p === 1 ? p : a * Math.pow(2, -10 * p) * Math.sin((p - s) * (2 * Math.PI) / period) + 1; };
+  }
+  var cache = {};
+  function ease(name) {
+    if (typeof name === 'function') return name;
+    name = String(name || 'power3.out');
+    if (cache[name]) return cache[name];
+    var m = /^(\w+)(?:\.(in|out|inOut))?(?:\(([^)]*)\))?$/.exec(name.replace(/\s/g, ''));
+    var kind = m ? m[1] : 'power3', dir = m && m[2] || 'out', args = m && m[3] ? m[3].split(',').map(Number) : [];
+    var fin;
+    if (kind === 'back') fin = back(args[0]);
+    else if (kind === 'elastic') {
+      var o = elasticOut(args[0], args[1]);
+      fin = function (p) { return 1 - o(1 - p); };
+    } else fin = IN[kind] || IN.power3;
+    var f = dir === 'in' ? fin : dir === 'out' ? function (p) { return 1 - fin(1 - p); } :
+      function (p) { return p < .5 ? fin(p * 2) / 2 : 1 - fin((1 - p) * 2) / 2; };
+    if (kind === 'none' || kind === 'linear') f = IN.none;
+    return (cache[name] = f);
+  }
+
+  // ---------- values ----------
+  var TRANSFORM = { x: 'px', y: 'px', z: 'px', xPercent: '%', yPercent: '%', scale: '', scaleX: '', scaleY: '', rotate: 'deg', rotation: 'deg', rotationZ: 'deg', rotationX: 'deg', rotationY: 'deg', skewX: 'deg', skewY: 'deg' };
+  var NUM = /-?\d*\.?\d+(?:e[-+]?\d+)?/gi;
+  function lerp(a, b, p) {
+    if (typeof a === 'number' && typeof b === 'number') return a + (b - a) * p;
+    a = String(a); b = String(b);
+    var na = a.match(NUM), nb = b.match(NUM);
+    if (!na || !nb || na.length !== nb.length) return p < 1 ? a : b;
+    var i = 0;
+    return b.replace(NUM, function () { var v = +na[i] + (+nb[i] - +na[i]) * p; i++; return +v.toFixed(4); });
+  }
+  function toArray(t) {
+    if (t == null) return [];
+    if (typeof t === 'string') return Array.prototype.slice.call(document.querySelectorAll(t));
+    if (t.length != null && !t.nodeType && typeof t !== 'function' && !(t instanceof Window)) return Array.prototype.slice.call(t);
+    return [t];
+  }
+  var SKIP = { duration: 1, ease: 1, stagger: 1, delay: 1, repeat: 1, yoyo: 1, onUpdate: 1, immediateRender: 1, overwrite: 1 };
+
+  // ---------- timeline ----------
+  function Timeline(defaults) {
+    this.defaults = defaults || {};
+    this.tracks = [];      // [{ target, props: { name: [segments] } }]
+    this.index = new Map();
+    this.updates = [];     // [{ target, fn }]
+    this.duration = 0;
+    this.order = 0;
+  }
+  Timeline.prototype._track = function (target) {
+    var tr = this.index.get(target);
+    if (!tr) { tr = { target: target, props: {}, isEl: !!(target && target.style) }; this.index.set(target, tr); this.tracks.push(tr); }
+    return tr;
+  };
+  Timeline.prototype._add = function (targets, from, to, at) {
+    var els = toArray(targets), self = this;
+    var dur = to.duration != null ? to.duration : (this.defaults.duration != null ? this.defaults.duration : .5);
+    var ez = ease(to.ease || this.defaults.ease), stagger = to.stagger || 0;
+    var repeat = to.repeat || 0, yoyo = !!to.yoyo;
+    at = (at || 0) + (to.delay || 0);
+    els.forEach(function (el, i) {
+      var start = at + i * stagger, tr = self._track(el);
+      Object.keys(to).forEach(function (k) {
+        if (SKIP[k]) return;
+        var seg = { start: start, dur: dur, from: from && k in from ? from[k] : to[k], to: to[k], ease: ez, repeat: repeat, yoyo: yoyo, n: self.order++ };
+        (tr.props[k] = tr.props[k] || []).push(seg);
+      });
+      if (to.onUpdate) self.updates.push({ target: el, fn: to.onUpdate });
+      self.duration = Math.max(self.duration, start + dur * (repeat + 1));
+    });
+    return this;
+  };
+  Timeline.prototype.fromTo = function (targets, from, to, at) { return this._add(targets, from, to, at); };
+  Timeline.prototype.set = function (targets, vals, at) { return this._add(targets, null, Object.assign({}, vals, { duration: 0 }), at); };
+  // "to" needs a known starting point in a seekable timeline: pass it in vars.from, or it starts from the end value
+  Timeline.prototype.to = function (targets, vars, at) { return this._add(targets, vars.from || null, vars, at); };
+
+  function valueAt(segs, t) {
+    var cur = null;
+    for (var i = 0; i < segs.length; i++) {
+      var s = segs[i];
+      if (s.start <= t + 1e-9 && (!cur || s.start > cur.start || (s.start === cur.start && s.n > cur.n))) cur = s;
+    }
+    if (!cur) {
+      var first = segs[0];
+      for (var j = 1; j < segs.length; j++) if (segs[j].start < first.start) first = segs[j];
+      return first.from;
+    }
+    if (cur.dur <= 0) return cur.to;
+    var local = t - cur.start, total = cur.dur * (cur.repeat + 1), p;
+    if (local >= total) p = cur.yoyo && cur.repeat % 2 === 1 ? 0 : 1;
+    else {
+      var cycle = Math.floor(local / cur.dur), frac = (local - cycle * cur.dur) / cur.dur;
+      p = cur.yoyo && cycle % 2 === 1 ? 1 - frac : frac;
+    }
+    return lerp(cur.from, cur.to, cur.ease(Math.max(0, Math.min(1, p))));
+  }
+
+  function transformOf(v) {
+    var tx = v.xPercent || 0, ty = v.yPercent || 0, s = v.scale != null ? v.scale : 1;
+    var out = '';
+    if (tx || ty) out += 'translate(' + tx + '%, ' + ty + '%) ';
+    out += 'translate3d(' + (v.x || 0) + 'px, ' + (v.y || 0) + 'px, ' + (v.z || 0) + 'px)';
+    if (v.rotationX) out += ' rotateX(' + v.rotationX + 'deg)';
+    if (v.rotationY) out += ' rotateY(' + v.rotationY + 'deg)';
+    var rz = (v.rotate || 0) + (v.rotation || 0) + (v.rotationZ || 0);
+    if (rz) out += ' rotate(' + rz + 'deg)';
+    if (v.skewX || v.skewY) out += ' skew(' + (v.skewX || 0) + 'deg, ' + (v.skewY || 0) + 'deg)';
+    var sx = s * (v.scaleX != null ? v.scaleX : 1), sy = s * (v.scaleY != null ? v.scaleY : 1);
+    if (sx !== 1 || sy !== 1) out += ' scale(' + sx + ', ' + sy + ')';
+    return out;
+  }
+
+  Timeline.prototype.seek = function (t) {
+    for (var i = 0; i < this.tracks.length; i++) {
+      var tr = this.tracks[i], el = tr.target, tf = null;
+      for (var k in tr.props) {
+        var v = valueAt(tr.props[k], t);
+        if (tr.isEl) {
+          if (k in TRANSFORM) { (tf = tf || {})[k] = typeof v === 'number' ? v : parseFloat(v); }
+          else el.style[k] = typeof v === 'number' && k !== 'opacity' && k !== 'zIndex' ? v + 'px' : v;
+        } else el[k] = v;
+      }
+      if (tf) el.style.transform = transformOf(tf);
+    }
+    for (var u = 0; u < this.updates.length; u++) this.updates[u].fn.call(this.updates[u].target);
+    return this;
+  };
+  Timeline.prototype.pause = function () { return this; };
+
+  root.VMA = { Timeline: Timeline, ease: ease, lerp: lerp };
+})(window);
+
+/*!
  * Vectyo Motion — JSON in, motion graphics out.
  * https://github.com/LucianoDuca/vectyo-motion · MIT License
  *
- * Reads a script (the JSON in <script id="vm-script">) and turns it into a seekable GSAP timeline.
+ * Reads a script (the JSON in <script id="vm-script">) and turns it into a seekable timeline (see anim.js).
  *
  * Contract with the exporter:
  *   window.VM = { width, height, fps, duration, cues, scenes }   cues = sound effects [{ t, type, vol }]
@@ -54,6 +220,7 @@
   if (LOW) root.classList.add('vm-low');
   if (WIDE) root.classList.add('vm-wide');
   root.classList.add('vm-fmt-' + (S.format || 'vertical'));
+  if (S.look) root.classList.add('vm-look-' + S.look);
 
   // ---------- helpers ----------
   function el(tag, cls, html) {
@@ -64,9 +231,13 @@
   }
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   // *word* = accent colour · ==word== = highlighter pill · ~~word~~ = outlined · \n = new line (each line animates on its own)
+  var ICONS = S._icons || {};
   function em(t) {
+    // icons go in last: their data (base64) may contain "==" and must not be read as a highlighter
     return esc(t).replace(/==(.+?)==/g, '<mark class="vm-pill">$1</mark>').replace(/~~(.+?)~~/g, '<span class="vm-ol">$1</span>')
-      .replace(/\*(.+?)\*/g, '<em>$1</em>');
+      .replace(/\*(.+?)\*/g, '<em>$1</em>').replace(/\[\[icon:([\w-]+:[\w-]+)\]\]/g, function (_, k) {
+        return ICONS[k] ? '<span class="vm-icon" style="-webkit-mask-image:url(&quot;' + ICONS[k] + '&quot;);mask-image:url(&quot;' + ICONS[k] + '&quot;)"></span>' : '';
+      });
   }
   function lines(t) {
     return String(t || '').split('\n').map(function (r) { return '<span class="vm-line"><span class="vm-li">' + em(r) + '</span></span>'; }).join('');
@@ -143,7 +314,7 @@
   frame.appendChild(stage);
   document.body.appendChild(frame);
 
-  var tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+  var tl = new VMA.Timeline({ ease: 'power3.out' });
   var cues = [], embeds = [];
   function punchWords(e) { return e.words || String(e.text || '').split(/\s+/).filter(Boolean); }
   function punchStep(e) { return e.pace || (BEAT ? BEAT * (e.wordBeats || 1) : .42); }
@@ -296,6 +467,102 @@
         if (e.subtitle) enter(n.querySelector('.vm-sc-sub'), t0 + 1.1, { y: 30 });
       },
     },
+    chart: {
+      dur: function (e) { return 3.4 + list(e.items).length * .35 + (e.title ? .4 : 0); },
+      build: function (e) {
+        var xs = list(e.items), kind = e.kind || 'bar', max = e.max || Math.max.apply(null, xs.map(function (x) { return +x[1] || 0; })) || 1;
+        var svg = '', W2 = 860, H2 = 640, u = esc(e.unit || '');
+        if (kind === 'donut') {
+          var tot = xs.reduce(function (a, x) { return a + (+x[1] || 0); }, 0) || 1, acc = 0, r = 230, C = 2 * Math.PI * r;
+          svg = '<svg class="vm-chart vm-donut" viewBox="0 0 860 640"><g transform="translate(250 320) rotate(-90)">' + xs.map(function (x, i) {
+            var f = (+x[1] || 0) / tot, off = acc; acc += f;
+            return '<circle class="vm-seg" data-i="' + i + '" r="' + r + '" fill="none" stroke-width="84" stroke-dasharray="' + (f * C - 6).toFixed(1) + ' ' + C.toFixed(1) + '" stroke-dashoffset="' + (-off * C).toFixed(1) + '" style="stroke:var(--c' + (i % 4) + ')"/>';
+          }).join('') + '</g>' + xs.map(function (x, i) {
+            return '<g transform="translate(540 ' + (190 + i * 74) + ')"><g class="vm-leg"><rect width="30" height="30" rx="8" style="fill:var(--c' + (i % 4) + ')"/><text x="48" y="25">' + esc(x[0]) + '</text><text class="vm-chart-v" x="300" y="25" text-anchor="end">' + esc(x[2] || Math.round((+x[1] || 0) / tot * 100) + '%') + '</text></g></g>';
+          }).join('') + '</svg>';
+        } else if (kind === 'line') {
+          var pts = xs.map(function (x, i) { return [40 + i * (W2 - 80) / Math.max(1, xs.length - 1), H2 - 110 - (+x[1] || 0) / max * (H2 - 220)]; });
+          var d = pts.map(function (p, i) { return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' ');
+          svg = '<svg class="vm-chart vm-line" viewBox="0 0 860 640"><path class="vm-area" d="' + d + ' L' + pts[pts.length - 1][0].toFixed(1) + ' ' + (H2 - 110) + ' L40 ' + (H2 - 110) + ' Z"/><path class="vm-stroke" d="' + d + '" pathLength="1"/>' +
+            pts.map(function (p, i) { return '<g class="vm-pt" data-i="' + i + '"><circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="13"/><text class="vm-chart-v" x="' + p[0].toFixed(1) + '" y="' + (p[1] - 32).toFixed(1) + '" text-anchor="middle">' + esc(xs[i][2] || xs[i][1] + u) + '</text></g>'; }).join('') +
+            xs.map(function (x, i) { return '<text class="vm-chart-l" x="' + pts[i][0].toFixed(1) + '" y="' + (H2 - 50) + '" text-anchor="middle">' + esc(x[0]) + '</text>'; }).join('') + '</svg>';
+        } else {
+          var bw = Math.min(150, (W2 - 40) / xs.length - 30), gap = (W2 - xs.length * bw) / (xs.length + 1);
+          svg = '<svg class="vm-chart vm-bars" viewBox="0 0 860 640">' + xs.map(function (x, i) {
+            var h = (+x[1] || 0) / max * (H2 - 230), X = gap + i * (bw + gap), hot = e.highlight != null ? e.highlight === i : i === xs.length - 1;
+            return '<g class="vm-bar' + (hot ? ' hot' : '') + '" data-i="' + i + '"><rect x="' + X.toFixed(1) + '" y="' + (H2 - 110 - h).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="18"/>' +
+              '<text class="vm-chart-v" x="' + (X + bw / 2).toFixed(1) + '" y="' + (H2 - 140 - h).toFixed(1) + '" text-anchor="middle">' + esc(x[2] || x[1] + u) + '</text>' +
+              '<text class="vm-chart-l" x="' + (X + bw / 2).toFixed(1) + '" y="' + (H2 - 50) + '" text-anchor="middle">' + esc(x[0]) + '</text></g>';
+          }).join('') + '<line class="vm-axis" x1="20" x2="840" y1="' + (H2 - 108) + '" y2="' + (H2 - 108) + '"/></svg>';
+        }
+        return head(e, 'm') + svg + (e.caption ? '<p class="vm-sub">' + em(e.caption) + '</p>' : '');
+      },
+      animate: function (n, e, t0) {
+        animHead(n, e, t0);
+        var t = t0 + (e.title || e.label ? .7 : .3), kind = e.kind || 'bar';
+        enter(n.querySelector('.vm-chart'), t - .2, { y: 30 }, { duration: .5 });
+        if (kind === 'donut') {
+          n.querySelectorAll('.vm-seg').forEach(function (c, i) {
+            var da = c.getAttribute('stroke-dasharray').split(' ');
+            tl.fromTo(c, { strokeDasharray: '0 ' + da[1] }, { strokeDasharray: da[0] + ' ' + da[1], duration: .7, ease: 'power3.inOut' }, t + i * .3);
+            cue(t + i * .3, 'pop', .35);
+          });
+          tl.fromTo(n.querySelectorAll('.vm-leg'), { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: .5, stagger: .3 }, t + .2);
+        } else if (kind === 'line') {
+          var st = n.querySelector('.vm-stroke');
+          tl.fromTo(st, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut' }, t);
+          tl.fromTo(n.querySelector('.vm-area'), { opacity: 0 }, { opacity: 1, duration: .8 }, t + 1);
+          tl.fromTo(n.querySelectorAll('.vm-pt'), { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .4, ease: 'back.out(2)', stagger: 1.6 / Math.max(1, list(e.items).length) }, t + .1);
+          cue(t, 'whoosh', .4);
+        } else {
+          n.querySelectorAll('.vm-bar').forEach(function (g, i) {
+            var r = g.querySelector('rect'), v = g.querySelector('.vm-chart-v');
+            r.style.transformOrigin = '50% 100%'; r.style.transformBox = 'fill-box';
+            tl.fromTo(r, { scaleY: 0 }, { scaleY: 1, duration: .8, ease: 'expo.out' }, t + i * .18);
+            tl.fromTo(v, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .4 }, t + i * .18 + .4);
+            cue(t + i * .18, 'pop', .3);
+          });
+        }
+        if (e.caption) enter(n.querySelector('.vm-sub'), t + 1.4, { y: 20 });
+      },
+    },
+    logo3d: {
+      dur: function (e) { return e.text ? 4.6 : 3.8; },
+      build: function (e) {
+        var src = LOGO.mark || LOGO.vertical || LOGO.horizontal, layer = src ? '<img src="' + src + '" alt="">' : '<b>' + esc(String(B.name || 'V').charAt(0)) + '</b>';
+        var depth = e.depth || 28, out = '';
+        for (var i = 0; i < depth; i++) out += '<div class="vm-l3-layer' + (i === depth - 1 ? ' front' : '') + '" style="transform:translateZ(' + (i - depth) * 2 + 'px)">' + layer + '</div>';
+        return '<div class="vm-l3"><div class="vm-l3-obj">' + out + '</div><div class="vm-l3-shadow"></div></div>' + (e.text ? '<h2 class="vm-title vm-fit size-m">' + lines(e.text) + '</h2>' : '');
+      },
+      animate: function (n, e, t0, dur) {
+        var obj = n.querySelector('.vm-l3-obj');
+        tl.fromTo(obj, { rotationY: -200, rotationX: 18, scale: .4, opacity: 0 }, { rotationY: 0, rotationX: 0, scale: 1, opacity: 1, duration: 1.8, ease: 'expo.out' }, t0 + .1);
+        tl.fromTo(obj, { rotationY: 0 }, { rotationY: -18, duration: dur - 1.9, ease: 'sine.inOut' }, t0 + 1.9);
+        tl.fromTo(n.querySelector('.vm-l3-shadow'), { opacity: 0, scaleX: .3 }, { opacity: 1, scaleX: 1, duration: 1.4 }, t0 + .3);
+        if (e.text) revealLines(n.querySelector('.vm-title'), t0 + 1.4);
+        cue(t0 + .1, 'whoosh', .5); cue(t0 + 1.2, 'hit', .45);
+      },
+    },
+    lottie: {
+      dur: function (e) { return e.seconds || 4; },
+      build: function (e) { return head(e, 'm') + '<div class="vm-lottie"></div>' + (e.caption ? '<p class="vm-sub">' + em(e.caption) + '</p>' : ''); },
+      mount: function (n, e, t0) {
+        var box = n.querySelector('.vm-lottie');
+        if (!window.lottie || !e._data) { box.textContent = 'Lottie animation unavailable'; return; }
+        var anim = window.lottie.loadAnimation({ container: box, renderer: 'svg', loop: false, autoplay: false, animationData: e._data });
+        var fr = e._data.fr || 30, total = (e._data.op || 60) - (e._data.ip || 0), obj = { t: 0 }, len = e.seconds || 4;
+        tl.fromTo(obj, { t: 0 }, { t: len, duration: len, ease: 'none', onUpdate: function () {
+          var f = obj.t * fr * (e.speed || 1);
+          f = e.loop === false ? Math.min(f, total - 1) : f % total;
+          anim.goToAndStop(f, true);
+        } }, t0);
+      },
+      animate: function (n, e, t0) {
+        animHead(n, e, t0);
+        enter(n.querySelector('.vm-lottie'), t0 + .1, { y: 0, scale: .9 }, { duration: .6 });
+        if (e.caption) enter(n.querySelector('.vm-sub'), t0 + .8, { y: 20 });
+      },
+    },
     intro: {
       dur: function () { return 3.4; },
       build: function (e) {
@@ -359,7 +626,7 @@
           enter(nu, t, { y: 0, scale: .7, filter: 'blur(16px)' }, { duration: .7, ease: 'back.out(1.6)' });
           countUp(nu.querySelector('.k'), xs[i][0], t);
           cue(t, 'pop', .55);
-          if (i < xs.length - 1) tl.to(nu, { opacity: 0, scale: 1.08, filter: 'blur(10px)', duration: .35, ease: 'power2.in' }, t + step - .4);
+          if (i < xs.length - 1) tl.fromTo(nu, { opacity: 1, scale: 1, filter: 'blur(0px)' }, { opacity: 0, scale: 1.08, filter: 'blur(10px)', duration: .35, ease: 'power2.in' }, t + step - .4);
         });
       },
     },
@@ -383,8 +650,8 @@
           else { enter(d, t, { y: 0, x: 160, rotate: 3 }, { duration: .7 }); cue(t, 'click', .6); }
           enter(txts[i], t + .15, { y: 30 }, { duration: .6 });
           if (i < devs.length - 1) {
-            tl.to(d, { opacity: 0, x: -160, rotate: -3, duration: .45, ease: 'power2.in' }, t + step - .3);
-            tl.to(txts[i], { opacity: 0, y: -24, duration: .35, ease: 'power2.in' }, t + step - .3);
+            tl.fromTo(d, { opacity: 1, x: 0, rotate: 0 }, { opacity: 0, x: -160, rotate: -3, duration: .45, ease: 'power2.in' }, t + step - .3);
+            tl.fromTo(txts[i], { opacity: 1, y: 0 }, { opacity: 0, y: -24, duration: .35, ease: 'power2.in' }, t + step - .3);
           }
         });
       },
@@ -508,6 +775,38 @@
   };
 
   // ---------- timeline ----------
+  // ---------- photos and video behind a scene ----------
+  // a video is exported as numbered frames (build.py does it with ffmpeg) so every frame is exact
+  var sequences = [], pending = [];
+  function mediaLayer(n, m, t0, dur) {
+    var wrap = el('div', 'vm-media'), img = el('img'), shade = el('div', 'vm-shade');
+    img.alt = '';
+    if (m.frames) { img.src = m.frames.dir + '/' + pad(1) + '.jpg'; sequences.push({ img: img, m: m, start: t0, dur: dur, last: 0 }); }
+    else img.src = m.image;
+    if (m.position) img.style.objectPosition = m.position;
+    var dim = m.dim != null ? m.dim : .45;
+    shade.style.background = m.shade === 'none' ? 'transparent' : m.shade === 'flat' ? 'rgba(0,0,0,' + dim + ')' :
+      'linear-gradient(180deg, rgba(0,0,0,' + (dim * .55) + ') 0%, rgba(0,0,0,' + (dim * .35) + ') 40%, rgba(0,0,0,' + Math.min(.92, dim * 1.6) + ') 100%)';
+    if (m.blur) img.style.filter = 'blur(' + m.blur + 'px)';
+    wrap.appendChild(img); wrap.appendChild(shade);
+    n.insertBefore(wrap, n.firstChild);
+    n.classList.add('vm-has-media', 'vm-on-dark');
+    var z = m.zoom === false ? null : (m.zoom === 'out' ? [1, 1.12] : [1.12, 1]);
+    if (z) tl.fromTo(img, { scale: z[0] }, { scale: z[1], duration: dur, ease: 'none' }, t0);
+  }
+  function pad(i) { return ('0000' + i).slice(-5); }
+  function seekSequences(s) {
+    sequences.forEach(function (q) {
+      if (s < q.start - .1 || s > q.start + q.dur + .1) return;
+      var f = q.m.frames, k = Math.floor(Math.max(0, s - q.start) * f.fps);
+      k = q.m.loop === false ? Math.min(k, f.count - 1) : k % f.count;
+      if (k + 1 === q.last) return;
+      q.last = k + 1; q.img.src = f.dir + '/' + pad(k + 1) + '.jpg';
+      if (q.img.decode) pending.push(q.img.decode().catch(function () {}));
+    });
+  }
+  window.vmSettle = function () { var p = pending; pending = []; return Promise.all(p); };
+
   // ---------- cameras: how the shot moves while a scene is on ----------
   var CAMERAS = {
     push: [{ scale: 1 }, { scale: 1.045 }],
@@ -576,6 +875,68 @@
   };
   TRANSITIONS.up = TRANSITIONS.slide;
 
+  // ---------- particles: seeded, so every frame is a pure function of time ----------
+  function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var r = Math.imul(seed ^ seed >>> 15, 1 | seed); r = r + Math.imul(r ^ r >>> 7, 61 | r) ^ r; return ((r ^ r >>> 14) >>> 0) / 4294967296; }; }
+  var FX = {
+    confetti: function (ctx, ps, s, w, h) {
+      ps.forEach(function (p) {
+        var tt = s - p.delay; if (tt < 0) return;
+        var x = w / 2 + p.vx * tt * 60, y = h * .42 + (p.vy * tt + 900 * tt * tt) * 1.0;
+        if (y > h + 40) return;
+        ctx.save(); ctx.translate(x + Math.sin(tt * p.wob) * 30, y); ctx.rotate(p.rot + tt * p.spin); ctx.scale(1, Math.cos(tt * p.flip));
+        ctx.fillStyle = p.col; ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2); ctx.restore();
+      });
+    },
+    sparkles: function (ctx, ps, s, w, h) {
+      ps.forEach(function (p) {
+        var k = Math.max(0, Math.sin((s + p.delay * 7) * p.spin * .5)); if (k < .05) return;
+        var x = p.x * w, y = p.y * h, r = p.size * .9 * k;
+        ctx.save(); ctx.translate(x, y); ctx.globalAlpha = k; ctx.fillStyle = p.col;
+        ctx.beginPath(); ctx.moveTo(0, -r); ctx.quadraticCurveTo(0, 0, r, 0); ctx.quadraticCurveTo(0, 0, 0, r); ctx.quadraticCurveTo(0, 0, -r, 0); ctx.quadraticCurveTo(0, 0, 0, -r); ctx.fill(); ctx.restore();
+      });
+    },
+    snow: function (ctx, ps, s, w, h) {
+      ps.forEach(function (p) {
+        var y = ((p.y * (h + 80) + s * (40 + p.size * 6)) % (h + 80)) - 40, x = p.x * w + Math.sin(s * .8 + p.rot * 10) * 30;
+        ctx.globalAlpha = .45 + p.size / 40; ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(x, y, p.size / 3, 0, 6.283); ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+    },
+    bubbles: function (ctx, ps, s, w, h) {
+      ps.forEach(function (p) {
+        var y = h + 60 - ((p.y * (h + 120) + s * (60 + p.size * 4)) % (h + 120)), x = p.x * w + Math.sin(s * 1.2 + p.rot * 10) * 24;
+        ctx.globalAlpha = .55; ctx.strokeStyle = p.col; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y, p.size, 0, 6.283); ctx.stroke();
+      });
+      ctx.globalAlpha = 1;
+    },
+    dust: function (ctx, ps, s, w, h) {
+      ps.forEach(function (p) {
+        var x = (p.x * w + s * p.vx * 8 + w) % w, y = (p.y * h - s * 14 + h) % h;
+        ctx.globalAlpha = .25 + .35 * Math.abs(Math.sin(s + p.rot * 6)); ctx.fillStyle = p.col; ctx.beginPath(); ctx.arc(x, y, p.size / 6, 0, 6.283); ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+    },
+  };
+  function particles(n, kind, t0, dur, seed) {
+    var draw = FX[kind]; if (!draw) { console.error('[vectyo-motion] Unknown fx:', kind, '— try:', Object.keys(FX).join(', ')); return; }
+    var c = el('canvas', 'vm-particles'); c.width = W; c.height = H; n.appendChild(c);
+    var ctx = c.getContext('2d'), R = rng(seed || 7), cols = [T.primary, T.accent, T.secondary || T.beam1, '#FFFFFF', T.beam2];
+    var count = { confetti: 140, sparkles: 26, snow: 90, bubbles: 30, dust: 70 }[kind] || 40;
+    var ps = [];
+    for (var i = 0; i < count; i++) ps.push({ x: R(), y: R(), vx: (R() - .5) * 26, vy: -900 - R() * 900, size: 10 + R() * 26, rot: R() * 6.28, spin: 2 + R() * 8, flip: 3 + R() * 9, wob: 2 + R() * 4, delay: R() * .25, col: cols[i % cols.length] });
+    var clock = { s: 0 };
+    tl.fromTo(clock, { s: 0 }, { s: dur, duration: dur, ease: 'none', onUpdate: function () { ctx.clearRect(0, 0, W, H); if (clock.s > 0 && clock.s < dur) draw(ctx, ps, clock.s, W, H); } }, t0);
+  }
+
+  // ---------- plugins: extra scene types and particle effects from your own .js files ----------
+  (window.VMPlugins || []).forEach(function (plugin) {
+    plugin({
+      scene: function (name, def) { TYPES[name] = def; }, fx: function (name, fn) { FX[name] = fn; },
+      tl: tl, el: el, esc: esc, em: em, lines: lines, list: list, enter: enter, revealLines: revealLines, flash: flash, cue: cue,
+      countUp: countUp, head: head, animHead: animHead, theme: T, brand: B, beat: BEAT, width: W, height: H,
+    });
+  });
+
   var t = 0;
   var scenes = S.scenes || [];
   var marks = [], built = [], drop = null;
@@ -587,6 +948,7 @@
     var cam = el('div', 'vm-cam', type.build(e));
     n.appendChild(cam);
     applyBg(n, e.bg);
+    if (e.media) mediaLayer(n, e.media, t, dur);
     layers.appendChild(n);
     if (type.mount) type.mount(n, e, t);
     // every animated property is set at second 0, so seeking back and forth always gives the same frame
@@ -594,6 +956,7 @@
     tl.set(cam, { x: 0, y: 0, scale: 1 }, 0);
     camera(cam, e.camera || S.camera || 'push', t, dur);
     type.animate(n, e, t, dur);
+    if (e.fx) particles(n, e.fx, t, dur, i + 1);
     if (e.drop && drop == null) drop = t;
     marks.push({ type: e.type, start: +t.toFixed(3), dur: +dur.toFixed(3) });
     built.push({ n: n, e: e, start: t });
@@ -606,6 +969,65 @@
   });
   var DURATION = +(t + (S.tail != null ? S.tail : .6)).toFixed(2);
 
+  // ---------- captions: a few words at a time, the word being said lights up ----------
+  function captionWords(c) {
+    var out = [];
+    (c || []).forEach(function (x) {
+      if (Array.isArray(x)) {           // [start, end, "a whole line"]: words spread over the line
+        var ws = String(x[2] || '').split(/\s+/).filter(Boolean), tot = 0;
+        ws.forEach(function (w) { tot += w.length + 2; });
+        var at = +x[0];
+        ws.forEach(function (w) { var d = (w.length + 2) / tot * (x[1] - x[0]); out.push({ w: w, t: at, e: at + d }); at += d; });
+      } else if (x && x.w) out.push({ w: x.w, t: +x.t, e: +x.e });
+    });
+    return out;
+  }
+  var capWords = captionWords(S.captions);
+  if (capWords.length) {
+    var capStyle = S.captionStyle || 'pop', capBox = el('div', 'vm-captions vm-cap-' + capStyle), groups = [], g = null;
+    stage.insertBefore(capBox, vignette);
+    capWords.forEach(function (w, i) {
+      var prev = capWords[i - 1];
+      if (!g || g.chars + w.w.length > (S.captionChars || 18) || (prev && w.t - prev.e > .6) || /[.!?…]$/.test(prev ? prev.w : '')) {
+        g = { words: [], chars: 0 }; groups.push(g);
+      }
+      g.words.push(w); g.chars += w.w.length + 1;
+    });
+    // no lonely last word: it joins the line before when they belong to the same sentence
+    for (var gi = groups.length - 1; gi > 0; gi--) {
+      var cur = groups[gi], before = groups[gi - 1], lastB = before.words[before.words.length - 1];
+      if (cur.words.length === 1 && cur.words[0].t - lastB.e < .6 && !/[.!?…]$/.test(lastB.w) && before.chars + cur.chars <= (S.captionChars || 18) + 8) {
+        before.words = before.words.concat(cur.words); before.chars += cur.chars; groups.splice(gi, 1);
+      }
+    }
+    groups.forEach(function (gr, gi) {
+      var line = el('div', 'vm-cap-line'), start = gr.words[0].t, next = groups[gi + 1];
+      var end = Math.min(next ? next.words[0].t : Infinity, gr.words[gr.words.length - 1].e + .5);
+      gr.words.forEach(function (w) {
+        var sp = el('span', 'vm-cap-w', esc(w.w)); line.appendChild(sp); line.appendChild(document.createTextNode(' '));
+        // the highlight takes the colours of the scene on screen at that word, so it never vanishes into the background
+        var on = null;
+        built.forEach(function (b) { if (b.start <= w.t + 1e-6) on = b; });
+        var pill = on && on.n.style.getPropertyValue('--pill'), onPill = on && on.n.style.getPropertyValue('--on-pill');
+        sp.style.setProperty('--pill', pill || T.primary);
+        sp.style.setProperty('--on-pill', onPill || T.onPrimary || '#FFFFFF');
+        if (capStyle !== 'clean') {
+          tl.set(sp, { color: 'var(--cap-dim)', backgroundColor: 'rgba(0,0,0,0)' }, 0);
+          tl.set(sp, capStyle === 'karaoke' ? { color: 'var(--cap-on)' } : { color: 'var(--on-pill)', backgroundColor: 'var(--pill)' }, w.t);
+          if (capStyle === 'pop') {
+            tl.set(sp, { color: 'var(--cap-text)', backgroundColor: 'rgba(0,0,0,0)' }, w.e + .04);
+            tl.fromTo(sp, { scale: 1.18 }, { scale: 1, duration: .16, ease: 'back.out(3)' }, w.t);
+          }
+        }
+      });
+      capBox.appendChild(line);
+      tl.set(line, { opacity: 0 }, 0);
+      tl.set(line, { opacity: 1 }, start);
+      tl.fromTo(line, { y: 26, scale: .92 }, { y: 0, scale: 1, duration: .22, ease: 'back.out(2)' }, start);
+      tl.set(line, { opacity: 0 }, end);
+    });
+  }
+
   // living backdrop for the whole video
   tl.fromTo('#vm-halo', { scale: .9, opacity: .75 }, { scale: 1.15, opacity: 1, duration: DURATION, ease: 'sine.inOut' }, 0);
   tl.fromTo('#vm-beam1', { x: -420 }, { x: 420, duration: DURATION, ease: 'none' }, 0);
@@ -616,15 +1038,19 @@
   tl.fromTo('#vm-grid i', { backgroundPosition: '0px 0px' }, { backgroundPosition: '0px ' + Math.round(DURATION * 60) + 'px', duration: DURATION, ease: 'none' }, 0);
   tl.fromTo('#vm-letter', { scale: 1.08, opacity: 0 }, { scale: 1, opacity: 1, duration: 3 }, 0);
   if (bar) tl.fromTo('#vm-progress i', { scaleX: 0 }, { scaleX: 1, duration: DURATION, ease: 'none' }, 0);
-  tl.to({}, { duration: .01 }, DURATION - .01);
 
   cues.sort(function (a, b) { return a.t - b.t; });
   var last = built.length ? built[built.length - 1].start : 0;
   window.VM = { width: W, height: H, fps: FPS, duration: DURATION, cues: cues, scenes: marks, title: S.title || '',
-    bpm: BPM || null, drop: drop, end: built.length > 1 ? +last.toFixed(3) : null };
+    bpm: BPM || null, drop: drop, end: built.length > 1 ? +last.toFixed(3) : null, music: S._music || null, voice: S._voice || null, grade: S.grade || null };
+  // colour grade: the export applies the real one with ffmpeg; the browser shows a close approximation
+  var GRADE_CSS = { warm: 'sepia(.14) saturate(1.1) hue-rotate(-4deg)', cool: 'saturate(1.02) hue-rotate(6deg) brightness(1.02)',
+    film: 'contrast(1.06) saturate(.9) sepia(.08)', vivid: 'saturate(1.28) contrast(1.05)', bw: 'grayscale(1) contrast(1.1)', matte: 'contrast(.9) brightness(1.04) saturate(.9)' };
+  if (S.grade && GRADE_CSS[S.grade] && !exporting) stage.style.filter = GRADE_CSS[S.grade];
   window.vmSeek = function (s) {
     s = Math.max(0, Math.min(s, DURATION));
     tl.pause(); tl.seek(s, false);
+    seekSequences(s);
     // videos inside the video follow the same clock (and loop)
     embeds.forEach(function (m) {
       var w = m.frame.contentWindow;

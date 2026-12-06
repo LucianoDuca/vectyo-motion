@@ -12,9 +12,10 @@ A video is a list of scenes. Each scene has a `type` and its own fields. Every s
 | `camera` | How the shot moves while the scene is on: `push` (default) · `pull` · `drift` · `rise` · `none`. |
 | `drop` | `true` on the scene where the music drops (drums and bass come in, with a riser before it). |
 | `align` | `left` for editorial, left-aligned layouts. |
+| `media` | A photo or clip behind the scene: `"media/shop.jpg"`, `"media/clip.mp4"`, or `{ "video", "from", "seconds", "dim", "shade", "blur", "zoom", "position" }`. Clips are turned into frames, so the export is exact. |
+| `fx` | Particles over the scene: `confetti` · `sparkles` · `snow` · `bubbles` · `dust` (or one from a plugin). Seeded: every frame is repeatable. |
 
-Text conventions, everywhere: `*word*` → accent colour (italic in themes with `"emphasis": "italic"`), `==word==` → a highlighter pill that sweeps in, `~~word~~` → outlined letters, `
-` → new line (each line slides up from behind its own mask).
+Text conventions, everywhere: `*word*` → accent colour (italic in themes with `"emphasis": "italic"`), `==word==` → a highlighter pill that sweeps in, `~~word~~` → outlined letters, `[[icon:mdi:scissors]]` → any [Iconify](https://icon-sets.iconify.design) icon, `\n` → new line (each line slides up from behind its own mask).
 
 ---
 
@@ -131,6 +132,32 @@ Before and after, side by side in landscape, stacked otherwise.
 { "type": "compare", "title": "Your Monday, *rewritten*", "before": { "title": "Before", "items": [["Six dashboards"]] }, "after": { "title": "With Orbit", "items": [["One answer"]] } }
 ```
 
+### `chart`
+
+Bars grow, lines draw themselves, donuts sweep in. Values are numbers; the third item, if any, is what is shown.
+
+```json
+{ "type": "chart", "kind": "bar", "label": "2026", "title": "Orders *per day*", "items": [["Mon", 40], ["Fri", 95, "95!"], ["Sat", 120]], "unit": "", "highlight": 2 }
+```
+
+`kind`: `bar` (the last bar, or `highlight`, takes the brand colour) · `line` · `donut` (shares, with a legend). Optional `max`, `unit`, `caption`.
+
+### `logo3d`
+
+Your logo (the `mark`, or the first letter of the brand) stacked into a solid that spins into place.
+
+```json
+{ "type": "logo3d", "text": "Since *2019*", "depth": 28 }
+```
+
+### `lottie`
+
+A [Lottie](https://lottiefiles.com) animation, played frame by frame so the export is exact. lottie-web is downloaded once and cached.
+
+```json
+{ "type": "lottie", "src": "animations/rocket.json", "title": "We *launch*", "seconds": 3, "speed": 1, "loop": true }
+```
+
 ### `logo`
 Your logo alone, with a line under it (defaults to the brand signature).
 
@@ -162,4 +189,12 @@ Call to action: title, optional subtitle, a button-like action, your logo and th
 | `camera` | `push` | Default camera move |
 | `tail` | `0.6` | Seconds of stillness at the end |
 | `lang` | `en` | Language of the page |
+| `look` | | `editorial` · `brutalist` · `retro` · `glass` · `minimal` · `y2k`: type, texture and shapes; your colours stay |
+| `grade` | | Colour grade on export: `warm` · `cool` · `film` · `vivid` · `bw` · `matte` · or a `.cube` LUT |
+| `music` | | Your own song: `"song.mp3"` or `{ "file", "start", "volume" }`. With `"bpm": "auto"` the tempo is read from it, and its drop lands on your `drop` scene |
+| `voice` | | A voice-over: `"voice.mp3"` or `{ "file", "start", "volume", "duck" }`. The music ducks under it |
+| `captions` | | `"captions.json"` (from `vmotion captions` or `vmotion voice`), or `[[start, end, "line"], …]` |
+| `captionStyle` | `pop` | `pop` · `karaoke` · `clean` |
+| `say` | | Lines for `vmotion voice`: `[[second, "text"], …]` |
+| `plugins` | | Your own `.js` files that add scene types and effects |
 | `scenes` | | The list of scenes |

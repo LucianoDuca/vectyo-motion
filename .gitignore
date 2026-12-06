@@ -10,3 +10,6 @@ video.gif
 *.silent.mp4
 frames.png
 audio/
+.vm-cache/
+captions.json
+voice.wav

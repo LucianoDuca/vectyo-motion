@@ -32,7 +32,7 @@ jobs:
           pip install -e .
           python -m playwright install --with-deps chromium
       - name: Every example renders a contact sheet
-        run: for d in examples/*/; do vmotion frames "$d"; done
+        run: for d in examples/*/; do if [ -f "$d/video.json" ]; then vmotion frames "$d"; fi; done
       - name: Export a short MP4 with sound
         run: vmotion render examples/04-dev-tool --until 3
       - uses: actions/upload-artifact@v5

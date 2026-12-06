@@ -1,0 +1,10 @@
+/* look: retro */
+.vm-look-retro #vm-grain { opacity: .16; mix-blend-mode: multiply; }
+.vm-look-retro .vm-title, .vm-look-retro .vm-kinetic, .vm-look-retro .vm-pwt { letter-spacing: -.02em;
+  text-shadow: .045em .045em 0 var(--primary), .09em .09em 0 color-mix(in srgb, var(--accent) 80%, var(--bg)); }
+.vm-look-retro .vm-has-bg .vm-title, .vm-look-retro .vm-has-bg .vm-kinetic, .vm-look-retro .vm-has-bg .vm-pwt { text-shadow: .05em .05em 0 color-mix(in srgb, var(--bg) 55%, #000); }
+.vm-look-retro .vm-label { font-weight: 700; letter-spacing: .22em; border: 3px solid currentColor; border-radius: 999px; padding: 10px 26px; }
+.vm-look-retro mark.vm-pill { border-radius: .5em; }
+.vm-look-retro .vm-chat, .vm-look-retro .vm-code, .vm-look-retro .vm-block { border-radius: 56px; }
+.vm-look-retro #vm-stage::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 4;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(60,30,10,.28)); mix-blend-mode: multiply; }

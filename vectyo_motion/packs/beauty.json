@@ -1,0 +1,76 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LucianoDuca/vectyo-motion/main/schema/video.schema.json",
+  "_pack": "Beauty, nails or skincare: the result, the treatments, a review and the booking. Soft and glowing.",
+  "title": "Lune Studio — nails and skin",
+  "theme": {
+    "extends": "paper",
+    "primary": "#C98BA0",
+    "onPrimary": "#FFFFFF",
+    "accent": "#A35C76",
+    "background": "#FBF4F2"
+  },
+  "look": "editorial",
+  "bpm": 100,
+  "transition": "fade",
+  "progress": true,
+  "brand": {
+    "name": "LUNE",
+    "tagline": "studio",
+    "signature": "A sample brand made with Vectyo Motion"
+  },
+  "scenes": [
+    {
+      "type": "title",
+      "label": "Lune Studio",
+      "text": "Your hands,\n*your mood*"
+    },
+    {
+      "type": "list",
+      "title": "Treatments",
+      "items": [
+        [
+          "Gel manicure",
+          "lasts up to three weeks"
+        ],
+        [
+          "Nail art",
+          "from minimal to bold"
+        ],
+        [
+          "Glow facial",
+          "45 minutes, no downtime"
+        ]
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "I leave every time feeling brand new.",
+      "author": "A client"
+    },
+    {
+      "type": "chat",
+      "name": "Lune Studio",
+      "status": "online",
+      "items": [
+        [
+          "them",
+          "Do you have Thursday afternoon?"
+        ],
+        [
+          "us",
+          "17:00 is free 💅"
+        ],
+        [
+          "them",
+          "Perfect, book me!"
+        ]
+      ]
+    },
+    {
+      "type": "outro",
+      "text": "Book your\n*moment*",
+      "action": "Link in bio"
+    }
+  ],
+  "format": "vertical"
+}

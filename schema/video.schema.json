@@ -83,10 +83,18 @@
       }
     },
     "bpm": {
-      "type": "number",
-      "minimum": 40,
-      "maximum": 220,
-      "description": "Beats per minute. Scene lengths snap to whole beats so cuts land on the music, and the soundtrack uses the same tempo."
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 40,
+          "maximum": 220,
+          "description": "Beats per minute. Scene lengths snap to whole beats so cuts land on the music, and the soundtrack uses the same tempo."
+        },
+        {
+          "const": "auto",
+          "description": "Read the tempo from your own \"music\" file."
+        }
+      ]
     },
     "transition": {
       "$ref": "#/$defs/transition",
@@ -95,6 +103,194 @@
     "camera": {
       "$ref": "#/$defs/camera",
       "description": "Default camera move inside each scene."
+    },
+    "look": {
+      "enum": [
+        "editorial",
+        "brutalist",
+        "retro",
+        "glass",
+        "minimal",
+        "y2k"
+      ],
+      "description": "Type, texture and shapes for the whole video. The theme's colours stay; anything you set in \"theme\" wins."
+    },
+    "grade": {
+      "anyOf": [
+        {
+          "enum": [
+            "warm",
+            "cool",
+            "film",
+            "vivid",
+            "bw",
+            "matte"
+          ]
+        },
+        {
+          "type": "string",
+          "pattern": "\\.cube$"
+        }
+      ],
+      "description": "Colour grade applied on export (a preset, or your own .cube LUT). The preview shows an approximation."
+    },
+    "music": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "file": {
+              "type": "string"
+            },
+            "start": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "const": "auto"
+                }
+              ],
+              "description": "Second of the song to start from. \"auto\" lines its drop up with the video's drop."
+            },
+            "volume": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 2
+            }
+          },
+          "required": [
+            "file"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "description": "Your own song (mp3, wav, m4a…). Its tempo and drop are detected and lined up with the video."
+    },
+    "voice": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "file": {
+              "type": "string"
+            },
+            "start": {
+              "type": "number"
+            },
+            "volume": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 2
+            },
+            "duck": {
+              "type": "boolean",
+              "description": "Lower the music while the voice speaks (default true)."
+            }
+          },
+          "required": [
+            "file"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "description": "A voice-over. The music ducks under it."
+    },
+    "captions": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "A captions.json made by vmotion captions or vmotion voice."
+        },
+        {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "w": {
+                    "type": "string"
+                  },
+                  "t": {
+                    "type": "number"
+                  },
+                  "e": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "w",
+                  "t",
+                  "e"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ],
+                "minItems": 3,
+                "maxItems": 3
+              }
+            ]
+          }
+        }
+      ],
+      "description": "Subtitles: [start, end, \"a line\"] or word timings {w, t, e}."
+    },
+    "captionStyle": {
+      "enum": [
+        "pop",
+        "karaoke",
+        "clean"
+      ],
+      "description": "pop: the word being said lights up in a pill · karaoke: words change colour · clean: plain."
+    },
+    "captionChars": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 60,
+      "description": "Characters per caption line (default 18)."
+    },
+    "say": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "string"
+          }
+        ],
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "description": "Lines for vmotion voice: [[second, \"text\"], …]."
+    },
+    "plugins": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Your own .js files that add scene types and effects (see examples/plugins)."
     }
   },
   "$defs": {
@@ -264,25 +460,35 @@
       ],
       "properties": {
         "type": {
-          "enum": [
-            "title",
-            "kinetic",
-            "punch",
-            "marquee",
-            "showcase",
-            "intro",
-            "list",
-            "steps",
-            "stats",
-            "screens",
-            "code",
-            "quote",
-            "chat",
-            "compare",
-            "logo",
-            "outro"
-          ],
-          "description": "title · kinetic · punch · marquee · showcase · intro · list · steps · stats · screens · code · quote · chat · compare · logo · outro"
+          "anyOf": [
+            {
+              "enum": [
+                "title",
+                "kinetic",
+                "punch",
+                "marquee",
+                "showcase",
+                "intro",
+                "list",
+                "steps",
+                "stats",
+                "screens",
+                "code",
+                "quote",
+                "chat",
+                "compare",
+                "logo",
+                "outro",
+                "chart",
+                "logo3d",
+                "lottie"
+              ]
+            },
+            {
+              "type": "string",
+              "description": "A scene type added by a plugin."
+            }
+          ]
         },
         "dur": {
           "type": "number",
@@ -409,6 +615,89 @@
             "type": "string"
           },
           "description": "marquee: the ticker rows."
+        },
+        "media": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "image": {
+                  "type": "string"
+                },
+                "video": {
+                  "type": "string"
+                },
+                "from": {
+                  "type": "number"
+                },
+                "seconds": {
+                  "type": "number"
+                },
+                "dim": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "shade": {
+                  "type": "boolean"
+                },
+                "blur": {
+                  "type": "number"
+                },
+                "zoom": {
+                  "type": "number"
+                },
+                "position": {
+                  "type": "string"
+                },
+                "loop": {
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": false
+            }
+          ],
+          "description": "A photo or a clip behind the scene: \"media/photo.jpg\", \"media/clip.mp4\" or an object."
+        },
+        "fx": {
+          "type": "string",
+          "description": "Particles over the scene: confetti, sparkles, snow, bubbles, dust (or one from a plugin)."
+        },
+        "kind": {
+          "enum": [
+            "bar",
+            "line",
+            "donut"
+          ],
+          "description": "chart: bar (default), line or donut."
+        },
+        "unit": {
+          "type": "string"
+        },
+        "highlight": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max": {
+          "type": "number"
+        },
+        "src": {
+          "type": "string",
+          "description": "lottie: a Lottie .json file."
+        },
+        "seconds": {
+          "type": "number"
+        },
+        "loop": {
+          "type": "boolean"
+        },
+        "depth": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 80
         }
       },
       "allOf": [
@@ -540,6 +829,55 @@
                 }
               }
             }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "chart"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "items"
+            ],
+            "properties": {
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ],
+                  "minItems": 2,
+                  "maxItems": 3
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "lottie"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "src"
+            ]
           }
         }
       ],

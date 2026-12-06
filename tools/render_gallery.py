@@ -14,7 +14,7 @@ from vectyo_motion.build import build  # noqa: E402
 from vectyo_motion.render import export, gif  # noqa: E402
 from vectyo_motion.sound import generate  # noqa: E402
 
-STYLE = {"01": "energetic", "02": "warm", "03": "calm", "04": "energetic", "05": "warm", "06": "calm"}
+STYLE = {"01": "energetic", "02": "warm", "03": "calm", "04": "energetic", "05": "warm", "06": "calm", "07": "warm"}
 MEDIA = ROOT / "docs" / "media"
 MEDIA.mkdir(parents=True, exist_ok=True)
 

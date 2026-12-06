@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vectyo-motion"
-version = "2.0.0"
+version = "3.0.0"
 description = "JSON in, motion graphics out. Turn a script into an animated MP4 for Reels, TikTok, YouTube and the web."
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Luciano Duca" }]
 requires-python = ">=3.10"
-keywords = ["motion graphics", "video", "gsap", "reels", "tiktok", "animation", "json", "playwright"]
+keywords = ["motion graphics", "video", "reels", "tiktok", "animation", "json", "playwright", "captions", "lottie"]
 classifiers = [
   "License :: OSI Approved :: MIT License",
   "Programming Language :: Python :: 3",
@@ -21,6 +21,8 @@ dependencies = ["playwright>=1.40", "imageio-ffmpeg>=0.4", "numpy>=1.24", "pillo
 
 [project.optional-dependencies]
 dev = ["pytest>=7", "jsonschema>=4"]
+captions = ["faster-whisper>=1.0"]
+voice = ["kokoro>=0.9", "soundfile>=0.12"]
 
 [project.urls]
 Homepage = "https://lucianoduca.github.io/vectyo-motion/"
@@ -36,4 +38,4 @@ packages = ["vectyo_motion"]
 testpaths = ["tests"]
 
 [tool.setuptools.package-data]
-vectyo_motion = ["runtime/*", "themes/*.json", "themes/*/*", "skill/*"]
+vectyo_motion = ["runtime/*", "themes/*.json", "themes/*/*", "looks/*", "packs/*", "skill/*"]

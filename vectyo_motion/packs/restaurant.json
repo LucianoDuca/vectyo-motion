@@ -1,0 +1,64 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LucianoDuca/vectyo-motion/main/schema/video.schema.json",
+  "_pack": "Restaurant or café: the dish, the menu, the booking and a review. Warm and slow.",
+  "title": "Olea — the new menu",
+  "theme": "sunset",
+  "look": "editorial",
+  "bpm": 98,
+  "transition": "fade",
+  "grade": "warm",
+  "progress": true,
+  "brand": {
+    "name": "OLEA",
+    "tagline": "cocina de mar",
+    "signature": "A sample brand made with Vectyo Motion"
+  },
+  "scenes": [
+    {
+      "type": "title",
+      "label": "New this week",
+      "text": "The sea,\n*on your table*"
+    },
+    {
+      "type": "list",
+      "title": "On the *menu*",
+      "items": [
+        [
+          "Grilled octopus",
+          "smoked paprika, potatoes"
+        ],
+        [
+          "Catch of the day",
+          "lemon, capers, olive oil"
+        ],
+        [
+          "Almond tart",
+          "with orange blossom"
+        ]
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "The octopus alone is worth the trip.",
+      "author": "A guest, last Friday"
+    },
+    {
+      "type": "screens",
+      "items": [
+        {
+          "title": "Book in *two taps*",
+          "text": "Tables for tonight and the weekend.",
+          "frame": "phone",
+          "html": "<div class='ui-nav'><span class='ui-mini'>Olea</span><span class='ui-avatar'>O</span></div><div class='ui-hello'>Tonight<b>Table for 2</b></div><div class='ui-center'><span class='ui-chip'>20:00</span><span class='ui-chip'>21:30</span></div><div class='ui-btn'>Confirm</div>"
+        }
+      ]
+    },
+    {
+      "type": "outro",
+      "text": "See you\n*tonight*",
+      "action": "Book a table",
+      "transition": "slide"
+    }
+  ],
+  "format": "vertical"
+}

@@ -1,0 +1,92 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LucianoDuca/vectyo-motion/main/schema/video.schema.json",
+  "_pack": "Barbershop: a fresh cut, the booking flow and a loyalty card. Street energy on a beat.",
+  "title": "Filo Barbers — book your cut",
+  "theme": {
+    "extends": "mono",
+    "primary": "#E8C547",
+    "onPrimary": "#111111",
+    "accent": "#E8C547"
+  },
+  "look": "brutalist",
+  "bpm": 120,
+  "transition": "cut",
+  "progress": true,
+  "brand": {
+    "name": "FILO",
+    "tagline": "barbers",
+    "signature": "A sample brand made with Vectyo Motion"
+  },
+  "scenes": [
+    {
+      "type": "punch",
+      "text": "Fresh *cut*. Fresh *week*.",
+      "bgs": [
+        "base",
+        "primary",
+        "white"
+      ]
+    },
+    {
+      "type": "title",
+      "label": "Filo Barbers",
+      "text": "No calls.\nNo ==waiting==.",
+      "transition": "whip"
+    },
+    {
+      "type": "chat",
+      "name": "Filo Barbers",
+      "status": "online",
+      "items": [
+        [
+          "them",
+          "Got a spot Saturday?"
+        ],
+        [
+          "us",
+          "11:30 with Leo. Booked ✂️"
+        ],
+        [
+          "them",
+          "Legend"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How it *works*",
+      "items": [
+        [
+          "Pick your barber",
+          "and the time that suits you"
+        ],
+        [
+          "Get a reminder",
+          "the day before"
+        ],
+        [
+          "Collect stamps",
+          "the 10th cut is on us"
+        ]
+      ],
+      "transition": "wipe"
+    },
+    {
+      "type": "marquee",
+      "rows": [
+        "FADES · BEARDS · KIDS",
+        "WALK-INS WELCOME",
+        "FADES · BEARDS · KIDS"
+      ],
+      "text": "Since *2019*",
+      "drop": true
+    },
+    {
+      "type": "outro",
+      "text": "Your chair\nis *ready*",
+      "action": "Book on the link",
+      "transition": "circle"
+    }
+  ],
+  "format": "vertical"
+}

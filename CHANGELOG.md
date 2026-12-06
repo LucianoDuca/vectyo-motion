@@ -1,5 +1,20 @@
 # Changelog
 
+## 3.0.0 — 2026-12-06
+
+The release that makes it a full toolkit: your own audio, captions, looks, niches and plugins.
+
+- **Own animation core** (`runtime/anim.js`, MIT): a seek-only tween engine replaces GSAP. No external libraries, works offline, same output.
+- **Your music**: `"music"` with `"bpm": "auto"` detects the tempo and the drop of any song and lines its drop up with the video's. `vmotion beats song.mp3` prints them.
+- **Voice-over** with ducking (`"voice"`), **word-timed captions** (`"captions"`, styles `pop`, `karaoke`, `clean`), `vmotion captions` (faster-whisper) and `vmotion voice` (Kokoro), both optional.
+- **Looks**: `editorial`, `brutalist`, `retro`, `glass`, `minimal`, `y2k`, on top of any theme.
+- **Niche packs**: `vmotion new --pack barbershop | restaurant | real-estate | gym | beauty | saas`.
+- **`vmotion brand <url>`**: a theme (logo, colours, Google Fonts) from a website.
+- **Media**: photos and clips behind any scene, frame-exact; `vmotion stock` for free Pexels stock.
+- **New scenes**: `chart` (bar, line, donut), `logo3d`, `lottie`.
+- **Icons** from Iconify with `[[icon:set:name]]`, **particles** (`fx`), **colour grades** (`"grade"` or a `.cube` LUT), **safe-zone** contact sheets (`frames --safe`).
+- **Plugins** (`"plugins"`: scene types and effects in a `.js` file) and **batch** rendering from a CSV (`vmotion batch`).
+
 ## 2.0.0 — 2026-12-06
 
 The release that makes it look like a 2026 Reel.

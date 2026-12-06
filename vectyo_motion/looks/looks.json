@@ -1,0 +1,26 @@
+{
+  "editorial": {
+    "description": "Magazine: a big serif, italic accents, left-aligned type, thin rules and no glow. For fashion, food, architecture and anything premium.",
+    "theme": { "fontDisplay": "Instrument Serif", "displayWeight": 400, "emphasis": "italic", "backdrop": "none", "grain": true }
+  },
+  "brutalist": {
+    "description": "Raw and loud: heavy grotesk in capitals, hard edges, thick outlines and offset shadows. For streetwear, music, events and agencies.",
+    "theme": { "fontDisplay": "Archivo Black", "displayWeight": 400, "backdrop": "none", "grain": false, "vignette": false }
+  },
+  "retro": {
+    "description": "Seventies warmth: a soft chunky serif, a stacked offset shadow under the titles, rounded shapes and heavy grain. For cafés, bakeries, barbers and vintage shops.",
+    "theme": { "fontDisplay": "Fraunces", "displayWeight": 800, "backdrop": "none", "grain": true }
+  },
+  "glass": {
+    "description": "Frosted glass over soft colour: translucent cards with blur and a thin bright edge. For apps, fintech, tech and wellness.",
+    "theme": { "backdrop": "aurora", "grain": false }
+  },
+  "minimal": {
+    "description": "Quiet and expensive: no glow, no grain, medium weights, lots of air and small spaced labels. For architecture, real estate, beauty and consulting.",
+    "theme": { "displayWeight": 600, "backdrop": "none", "grain": false, "vignette": false }
+  },
+  "y2k": {
+    "description": "Chrome and sparkle: metallic gradient titles, a wide display face and glowing edges. For parties, beauty, gaming and drops.",
+    "theme": { "fontDisplay": "Syne", "displayWeight": 800, "backdrop": "aurora", "grain": true }
+  }
+}

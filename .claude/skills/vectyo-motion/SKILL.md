@@ -20,6 +20,10 @@ python -m playwright install chromium   # only the first time
 - **Where it goes** → `format`: `vertical` (Reels, TikTok, Stories, Shorts), `portrait` (feed post), `square`, `landscape` (YouTube, website).
 - **Brand** → `brand.name`, `tagline`, `signature` (handle or URL), logo files if they exist.
 - **Mood** → theme: `midnight` (tech), `sunset` (food, events), `neon` (developers), `paper` (light, editorial), `mono` (pure type), `vectyo`. Or `{ "extends": "midnight", "primary": "#hex", "accent": "#hex", "fontDisplay": "Google Font" }`.
+- **Look** (optional, on top of the theme): `editorial` (fashion, food, premium), `brutalist` (streetwear, music, agencies), `retro` (cafés, barbers), `glass` (apps, fintech), `minimal` (architecture, real estate, beauty), `y2k` (parties, gaming).
+- **Their website?** `vmotion brand https://their-site.com <folder>` writes a `theme.json` with their logo, colours and fonts. Check it, then use `"theme": "theme.json"`.
+- **A common niche?** Start from a pack: `vmotion new <folder> --pack barbershop|restaurant|real-estate|gym|beauty|saas`, then replace the sample brand and texts.
+- **Their own music, voice or footage?** `"music": "song.mp3", "bpm": "auto"` (the drop lines up with your `drop` scene), `"voice": "voice.mp3"` (music ducks under it) plus `vmotion captions <folder>` for word-timed captions, and `"media": "media/clip.mp4"` behind any scene.
 - **Facts**: real numbers, real reviews, real product screenshots. Never invent them.
 
 ## 2. Write `<folder>/video.json`
@@ -41,7 +45,9 @@ Story rules:
 - End with `outro` and a concrete `action`.
 - `stats` only with real figures. `quote` only with real quotes and permission.
 
-Scenes: `punch` (text or words, bgs) · `marquee` (rows, text) · `showcase` (label, title, items [{video, from}|{image}]) · `title` (label, text, subtitle, size, fill) · `kinetic` (text, pace) · `intro` (label, text) · `list` (label, title, items [[bold, detail]], style "bad") · `steps` (title, items) · `stats` (label, items [[value, text, detail]]) · `screens` (items [{title, text, frame phone|laptop, image|html, url}]) · `code` (title, filename, code, caption, speed) · `quote` (text, author) · `chat` (title, name, items [["us"|"them", msg]]) · `compare` (title, before {title, items}, after {title, items}) · `logo` (text) · `outro` (label, text, subtitle, action). Any scene accepts `dur` or `beats`, `bg`, `transition`, `camera`, `align`, `drop`.
+Extras: `chart` (kind bar|line|donut, items [[label, number]]) for real figures, `logo3d` for the sign-off, `"fx": "confetti"` on the reveal, `[[icon:mdi:scissors]]` inside text, `"grade": "film"` for a filmic finish, `"captions"` when there is a voice.
+
+Scenes: `punch` (text or words, bgs) · `marquee` (rows, text) · `showcase` (label, title, items [{video, from}|{image}]) · `title` (label, text, subtitle, size, fill) · `kinetic` (text, pace) · `intro` (label, text) · `list` (label, title, items [[bold, detail]], style "bad") · `steps` (title, items) · `stats` (label, items [[value, text, detail]]) · `screens` (items [{title, text, frame phone|laptop, image|html, url}]) · `code` (title, filename, code, caption, speed) · `quote` (text, author) · `chat` (title, name, items [["us"|"them", msg]]) · `compare` (title, before {title, items}, after {title, items}) · `chart` (label, title, kind, items, unit, highlight) · `logo3d` (text) · `lottie` (src, title, seconds) · `logo` (text) · `outro` (label, text, subtitle, action). Any scene accepts `dur` or `beats`, `bg`, `transition`, `camera`, `align`, `drop`, `media`, `fx`.
 
 Full reference: `docs/SCENES.md` and `docs/THEMES.md` in the repo.
 
@@ -50,6 +56,8 @@ Full reference: `docs/SCENES.md` and `docs/THEMES.md` in the repo.
 ```bash
 vmotion frames <folder>
 ```
+
+For vertical social videos use `vmotion frames <folder> --safe`: red areas are where Instagram and TikTok draw their own buttons, so keep text out of them.
 
 Open `<folder>/frames.png` and look at it. Fix and repeat until all of these are true:
 - No text is cut, overlapping or too small to read on a phone.
