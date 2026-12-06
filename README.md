@@ -69,11 +69,36 @@ That's it. Edit `video.json`, preview, render.
 - Durations are automatic, based on how much there is to read. Override any scene with `"dur": 4.5`.
 - Long titles shrink themselves to fit. You never pick font sizes.
 
-## 13 scene types
+## Cut on the beat (new in 2.0)
+
+Modern Reels are edited to the music. Give the script a tempo and the engine does the rest:
+
+```jsonc
+{
+  "bpm": 120,                        // every scene lasts a whole number of beats: cuts land on the music
+  "transition": "cut",               // cut · flash · slide · zoom · whip · wipe · circle · fade
+  "scenes": [
+    { "type": "punch", "text": "Watch *this* video.", "bgs": ["base", "primary", "white"] },
+    { "type": "title", "text": "Every word.
+==Every sound.==", "fill": true, "bg": "secondary", "transition": "whip" },
+    { "type": "marquee", "rows": ["ONE TEXT FILE", "OPEN SOURCE"], "text": "We ==wrote it.==", "drop": true },
+    { "type": "showcase", "items": [{ "video": "../05-restaurant" }, { "video": "../02-coffee-shop" }] }
+  ]
+}
+```
+
+- **The soundtrack is arranged for your video**: it starts filtered, builds with a riser, *drops* on the scene you mark with `"drop": true` and winds down for the last scene. Cuts and words slam in with their own hits.
+- **Colour fields**: any scene (or any word of a `punch`) can sit on `base`, `primary`, `secondary`, `accent`, `white` or any `#hex`. Text colours adapt to stay readable.
+- **Cameras**: every shot moves (`push`, `pull`, `drift`, `rise`), titles slide up from behind masks, and `==word==` sweeps in a highlighter pill.
+- **Videos inside videos**: `showcase` puts phones and screens in 3D, each one playing another Vectyo Motion video, live and frame-accurate.
+
+## 16 scene types
 
 | Scene | What it does | Scene | What it does |
 |---|---|---|---|
-| `title` | Big statement with label and subtitle | `screens` | Phone or laptop mockups, HTML or real screenshots |
+| `punch` | One word per beat, filling the screen | `marquee` | Giant tickers of text crossing the screen |
+| `showcase` | Devices in 3D playing other videos | `title` | Big statement; `fill` makes every line span the width |
+| `screens` | Phone or laptop mockups, HTML or real screenshots | | |
 | `kinetic` | Word-by-word kinetic type, `*hot*` words punch in | `code` | Code typed live with syntax highlighting |
 | `intro` | Your logo, big, then the idea | `quote` | A review or a quote |
 | `list` | Bullets that pop in one by one | `chat` | A messaging conversation |
@@ -132,7 +157,7 @@ Editors also get autocompletion and validation: start your `video.json` with
 | `vmotion new <folder> [--theme] [--format]` | Start from a template |
 | `vmotion preview <folder>` | Open in the browser with play, pause and scrubbing. Rebuilds on save |
 | `vmotion frames <folder> [seconds…]` | Contact sheet (`frames.png`): one frame per scene, or the seconds you choose |
-| `vmotion sound <folder> [--style warm\|energetic\|calm]` | Synthesise a music bed and whoosh / pop / click effects |
+| `vmotion sound <folder> [--style warm\|energetic\|calm]` | Synthesise a soundtrack arranged to the video (tempo, riser, drop, ending) and its sound effects |
 | `vmotion export <folder> [out.mp4] [--gif] [--until 5] [--fps 60]` | Render to MP4 (and GIF) |
 | `vmotion render <folder>` | All of the above in one go |
 | `vmotion skill [--project .]` | Install the Claude Code skill |

@@ -54,7 +54,7 @@ TEMPLATE = {
     "scenes": [
         {"type": "kinetic", "text": "Your videos are *one* JSON away"},
         {"type": "title", "label": "Step one", "text": "Write a\n*script*", "subtitle": "Scenes, text and timing in plain JSON."},
-        {"type": "list", "title": "What you *get*", "items": [["13 scene types", "titles, stats, chats, code, devices…"], ["6 themes", "or bring your own colours and fonts"], ["MP4 + GIF", "with music and sound effects"]]},
+        {"type": "list", "title": "What you *get*", "items": [["16 scene types", "titles, punch words, tickers, stats, chats, code, devices…"], ["6 themes", "or bring your own colours and fonts"], ["MP4 + GIF", "with music and sound effects"]]},
         {"type": "stats", "label": "Rendered at", "items": [["60", "frames per second", "if you ask for it"]]},
         {"type": "outro", "text": "Now make\n*yours*", "action": "vmotion render"},
     ],
@@ -119,20 +119,26 @@ def cmd_frames(a):
     return 1 if errors else 0
 
 
-def _duration(html):
+def _meta(html):
     from .render import frames
     import tempfile
     with tempfile.TemporaryDirectory() as d:
         meta, _ = frames(html, [0], pathlib.Path(d) / "probe.png")
-    return meta["duration"]
+    return meta
+
+
+def _soundtrack(html, style):
+    from .sound import generate
+    m = _meta(html)
+    folder = generate(html.parent, m["duration"], style, bpm=m.get("bpm"), drop=m.get("drop"), end=m.get("end"))
+    (folder / ".generated").write_text("music.wav was synthesised by vmotion; delete this file to keep it.", encoding="utf-8")
+    return m, folder
 
 
 def cmd_sound(a):
-    from .sound import generate
     out = build(a.video)
-    dur = _duration(out)
-    folder = generate(out.parent, dur, a.style)
-    ok(f"Soundtrack ({a.style}, {dur:.1f} s) in {folder}")
+    m, folder = _soundtrack(out, a.style)
+    ok(f"Soundtrack ({a.style}, {m['duration']:.1f} s) in {folder}")
     return 0
 
 
@@ -154,11 +160,11 @@ def cmd_export(a):
 
 
 def cmd_render(a):
-    from .sound import generate
     html = build(a.video)
     audio = html.parent / "audio"
-    if not (audio.exists() and any(audio.glob("music.*"))):
-        generate(html.parent, _duration(html), a.style)
+    # your own music (audio/music.mp3…) is kept; a synthesised one is rebuilt so it follows the latest edit
+    if not (audio.exists() and any(audio.glob("music.*"))) or (audio / ".generated").exists():
+        _soundtrack(html, a.style)
         ok("Soundtrack ready")
     return cmd_export(a)
 

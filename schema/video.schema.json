@@ -81,12 +81,26 @@
       "items": {
         "$ref": "#/$defs/scene"
       }
+    },
+    "bpm": {
+      "type": "number",
+      "minimum": 40,
+      "maximum": 220,
+      "description": "Beats per minute. Scene lengths snap to whole beats so cuts land on the music, and the soundtrack uses the same tempo."
+    },
+    "transition": {
+      "$ref": "#/$defs/transition",
+      "description": "Default transition between scenes."
+    },
+    "camera": {
+      "$ref": "#/$defs/camera",
+      "description": "Default camera move inside each scene."
     }
   },
   "$defs": {
     "text": {
       "type": "string",
-      "description": "*word* = accent colour · \\n = new line"
+      "description": "*word* = accent colour · ==word== = highlighter pill · ~~word~~ = outlined · \n = new line"
     },
     "pairs": {
       "type": "array",
@@ -229,6 +243,12 @@
         },
         "brand": {
           "$ref": "#/$defs/brand"
+        },
+        "secondary": {
+          "$ref": "#/$defs/color"
+        },
+        "vignette": {
+          "type": "boolean"
         }
       },
       "additionalProperties": false
@@ -247,6 +267,9 @@
           "enum": [
             "title",
             "kinetic",
+            "punch",
+            "marquee",
+            "showcase",
             "intro",
             "list",
             "steps",
@@ -259,7 +282,7 @@
             "logo",
             "outro"
           ],
-          "description": "title · kinetic · intro · list · steps · stats · screens · code · quote · chat · compare · logo · outro"
+          "description": "title · kinetic · punch · marquee · showcase · intro · list · steps · stats · screens · code · quote · chat · compare · logo · outro"
         },
         "dur": {
           "type": "number",
@@ -292,7 +315,7 @@
         "pace": {
           "type": "number",
           "exclusiveMinimum": 0,
-          "description": "kinetic: seconds between words."
+          "description": "kinetic and punch: seconds between words."
         },
         "items": {},
         "style": {
@@ -331,6 +354,61 @@
         },
         "action": {
           "$ref": "#/$defs/text"
+        },
+        "bg": {
+          "$ref": "#/$defs/bg"
+        },
+        "transition": {
+          "$ref": "#/$defs/transition",
+          "description": "How this scene comes in."
+        },
+        "camera": {
+          "$ref": "#/$defs/camera"
+        },
+        "beats": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Length in beats (needs \"bpm\"). Overrides dur."
+        },
+        "drop": {
+          "type": "boolean",
+          "description": "The music drops here (drums and bass come in)."
+        },
+        "align": {
+          "enum": [
+            "center",
+            "left"
+          ]
+        },
+        "fill": {
+          "type": "boolean",
+          "description": "title: every line grows to fill the width (editorial look)."
+        },
+        "words": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "punch: the words, one per beat (or use text)."
+        },
+        "bgs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/bg"
+          },
+          "description": "punch: a colour field per word, cycling."
+        },
+        "wordBeats": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "punch: beats per word (default 1)."
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "marquee: the ticker rows."
         }
       },
       "allOf": [
@@ -427,6 +505,42 @@
               "after"
             ]
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "marquee"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "rows"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "showcase"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "items"
+            ],
+            "properties": {
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/showItem"
+                }
+              }
+            }
+          }
         }
       ],
       "additionalProperties": false
@@ -471,6 +585,75 @@
           "description": "laptop: text in the address bar."
         }
       }
+    },
+    "transition": {
+      "enum": [
+        "fade",
+        "cut",
+        "flash",
+        "slide",
+        "up",
+        "zoom",
+        "whip",
+        "wipe",
+        "circle"
+      ],
+      "description": "fade · cut (hard cut on the beat) · flash · slide · zoom · whip (fast pan with motion blur) · wipe (brand-colour panels) · circle (iris)"
+    },
+    "camera": {
+      "enum": [
+        "push",
+        "pull",
+        "drift",
+        "rise",
+        "none"
+      ],
+      "description": "push (slow zoom in, default) · pull · drift · rise · none"
+    },
+    "bg": {
+      "type": "string",
+      "description": "A solid colour field: base · primary · secondary · accent · white · black · ink · or #hex. Text colours adapt to stay readable.",
+      "anyOf": [
+        {
+          "enum": [
+            "base",
+            "primary",
+            "secondary",
+            "accent",
+            "white",
+            "black",
+            "ink",
+            "none"
+          ]
+        },
+        {
+          "$ref": "#/$defs/color"
+        }
+      ]
+    },
+    "showItem": {
+      "type": "object",
+      "properties": {
+        "video": {
+          "type": "string",
+          "description": "Folder of another Vectyo Motion video (relative to this one). It plays live inside the device."
+        },
+        "from": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Second of that video to start from."
+        },
+        "image": {
+          "type": "string"
+        },
+        "html": {
+          "type": "string"
+        },
+        "caption": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "additionalProperties": false
     }
   },
   "additionalProperties": false

@@ -3,6 +3,9 @@
 SCENES = {
     "title":   {"required": ["text"],  "fields": "label, text, subtitle, size (xl|l|m|s)", "use": "Hooks, big statements, transitions"},
     "kinetic": {"required": ["text"],  "fields": "text, pace", "use": "Word-by-word kinetic typography; *hot* words punch in"},
+    "punch":   {"required": [],        "fields": "text or words, bgs, pace, wordBeats", "use": "One word per beat, filling the whole screen"},
+    "marquee": {"required": ["rows"],  "fields": "rows, text", "use": "Giant tickers of text crossing the screen"},
+    "showcase": {"required": ["items"], "fields": "label, title, subtitle, items [{video|image|html, caption, from}]", "use": "Phones and screens in 3D, playing other videos live"},
     "intro":   {"required": ["text"],  "fields": "label, text", "use": "Your logo, big, then the name of the idea"},
     "list":    {"required": ["items"], "fields": "label, title, items [[bold, detail]], style (\"bad\")", "use": "Benefits, problems, what is included"},
     "steps":   {"required": ["items"], "fields": "label, title, items [[step, detail]]", "use": "How it works in 2-4 steps"},

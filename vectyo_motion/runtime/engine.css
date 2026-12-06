@@ -45,13 +45,25 @@ html, body { margin: 0; background: #08070a; color: var(--text); font-family: va
 #vm-progress i { display: block; height: 100%; background: var(--accent); transform-origin: 0 50%; }
 
 /* ---------- scenes ---------- */
-.vm-scene { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 200px 90px; gap: 44px; }
-.vm-low .vm-scene { padding: 120px 80px; gap: 30px; }
-.vm-wide .vm-scene { padding: 90px 200px; }
+.vm-scene { position: absolute; inset: 0; overflow: hidden; }
+.vm-cam { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 200px 90px; gap: 44px; transform-origin: 50% 50%; }
+.vm-low .vm-cam { padding: 120px 80px; gap: 30px; }
+.vm-wide .vm-cam { padding: 90px 200px; }
+.vm-has-bg, .vm-opaque { background: var(--bg); color: var(--text); }
+.vm-left .vm-cam { align-items: flex-start; text-align: left; }
+.vm-left .vm-head { align-items: flex-start; }
+.vm-left .vm-label { padding-left: 0; }
 .vm-label { font: 600 28px var(--f-body); letter-spacing: .3em; text-transform: uppercase; color: var(--accent); padding-left: .3em; }
 .vm-low .vm-label { font-size: 24px; }
 .vm-title { font: var(--w-display) 132px/1.02 var(--f-display); letter-spacing: -.025em; margin: 0; width: 100%; max-height: 900px; overflow-wrap: break-word; }
-.vm-title .vm-line { display: block; }
+.vm-title .vm-line, .vm-mq-title .vm-line { display: block; overflow: hidden; padding: .08em 0 .16em; margin: -.08em 0 -.16em; }
+.vm-li { display: inline-block; transform-origin: 0 100%; }
+.vm-li.vm-nowrap { white-space: nowrap; }
+.vm-fill { max-height: none; line-height: .98; }
+/* ==highlighter pill== and ~~outlined~~ words */
+mark.vm-pill { color: var(--on-pill); font-style: normal; padding: 0 .16em; margin: 0 -.02em; border-radius: .14em; background: linear-gradient(var(--pill), var(--pill)) no-repeat 0 0 / 100% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.vm-ol { color: transparent; -webkit-text-stroke: .025em var(--text); }
+em .vm-ol, .vm-ol em { -webkit-text-stroke-color: var(--accent); }
 .vm-title em, .vm-sub em, blockquote em, .vm-items em, .vm-steps em, .vm-kinetic em { font-style: var(--em); font-weight: inherit; color: var(--accent); }
 .vm-title.size-l { font-size: 112px; } .vm-title.size-m { font-size: 88px; max-height: 520px; } .vm-title.size-s { font-size: 70px; }
 .vm-low .vm-title { font-size: 104px; max-height: 640px; } .vm-low .vm-title.size-l { font-size: 90px; } .vm-low .vm-title.size-m { font-size: 70px; max-height: 360px; }
@@ -110,7 +122,7 @@ html, body { margin: 0; background: #08070a; color: var(--text); font-family: va
 .vm-wide .vm-stat .k { font-size: 330px; }
 
 /* screens */
-.vm-scene-screens { justify-content: flex-start; }
+.vm-scene-screens .vm-cam { justify-content: flex-start; }
 .vm-scr-texts { position: absolute; left: 90px; right: 90px; top: 210px; height: 420px; }
 .vm-scr-texts > .vm-label { position: absolute; left: 0; right: 0; top: 0; }
 .vm-scr-txt { position: absolute; left: 0; right: 0; top: 70px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
@@ -175,7 +187,7 @@ blockquote { margin: 0; font: var(--em) 500 76px/1.22 var(--f-display); max-heig
 .vm-low .vm-chat { width: 800px; } .vm-low .bubble { font-size: 30px; padding: 16px 22px; } .vm-low .vm-chat .body { gap: 14px; padding: 24px 30px 30px; }
 
 /* compare */
-.vm-scene-compare { gap: 40px; }
+.vm-scene-compare .vm-cam { gap: 40px; }
 .vm-blocks { display: flex; flex-direction: column; gap: 40px; width: 100%; align-items: center; }
 .vm-wide .vm-blocks { flex-direction: row; align-items: stretch; max-width: 1500px; }
 .vm-block { width: 100%; max-width: 900px; border-radius: 36px; padding: 40px 46px; text-align: left; }
@@ -239,3 +251,52 @@ blockquote { margin: 0; font: var(--em) 500 76px/1.22 var(--f-display); max-heig
 .vm-wide .vm-block { padding: 50px 56px; }
 .vm-wide .vm-block li { font-size: 50px; }
 .vm-wide .vm-block .vm-label { font-size: 30px; }
+
+/* ---------- 2.0: colour fields, punch, marquee, showcase, effects ---------- */
+.vm-on-light .vm-logo, .vm-on-light .vm-logo-big, .vm-on-light .vm-logo-vertical { filter: brightness(0); }
+#vm-fx, #vm-vignette { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+#vm-vignette { background: radial-gradient(ellipse 90% 80% at 50% 50%, transparent 62%, rgba(0,0,0,.22)); mix-blend-mode: multiply; }
+.vm-panel { position: absolute; inset: -2px; }
+.vm-flash { position: absolute; inset: 0; opacity: 0; mix-blend-mode: screen; }
+
+/* punch: one word, the whole screen */
+.vm-scene-punch .vm-cam { padding: 0; }
+.vm-punch, .vm-pw { position: absolute; inset: 0; }
+.vm-pw { display: flex; align-items: center; justify-content: center; padding: 0 70px; opacity: 0; }
+.vm-pwt { display: inline-block; white-space: nowrap; font: var(--w-display) 100px/1 var(--f-display); letter-spacing: -.045em; color: var(--text); padding: .05em .04em .1em; }
+.vm-pwt.hot, .vm-pwt em { color: var(--accent); font-style: var(--em); }
+
+/* marquee: giant tickers */
+.vm-scene-marquee .vm-cam { padding: 0; }
+.vm-mq { position: absolute; left: -30%; right: -30%; top: 50%; transform: translateY(-50%) rotate(-8deg); display: flex; flex-direction: column; gap: 34px; }
+.vm-row { white-space: nowrap; overflow: visible; }
+.vm-track { display: inline-flex; align-items: center; gap: 46px; font: var(--w-display) 150px/1.12 var(--f-display); letter-spacing: -.03em; text-transform: none; }
+.vm-low .vm-track { font-size: 120px; }
+.vm-track i { flex: none; width: 54px; height: 54px; background: currentColor; clip-path: polygon(0 0, 40% 0, 75% 50%, 40% 100%, 0 100%, 35% 50%); opacity: .9; }
+.vm-row-0 { background: var(--primary); color: var(--on-primary); padding: 6px 0 14px; }
+.vm-row-1 .vm-track { color: transparent; -webkit-text-stroke: 3px var(--text); }
+.vm-row-1 .vm-track i { background: var(--text); }
+.vm-row-2 { color: var(--accent); }
+.vm-mq-title { position: relative; z-index: 2; width: auto; max-width: 940px; padding: 40px 64px 48px; border-radius: 40px; background: var(--bg); box-shadow: 0 50px 120px rgba(0,0,0,.6), inset 0 0 0 2px color-mix(in srgb, var(--text) 10%, transparent); }
+
+/* showcase: devices in 3D, each one playing a video */
+.vm-scene-showcase .vm-cam { justify-content: flex-start; padding-top: 230px; }
+.vm-low .vm-scene-showcase .vm-cam { padding-top: 120px; }
+.vm-wide .vm-scene-showcase .vm-cam { padding-top: 90px; }
+.vm-sc { position: relative; width: 100%; flex: 1; perspective: 2200px; }
+.vm-sc-orbit { position: absolute; inset: 0; transform-style: preserve-3d; }
+.vm-sc-item { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; display: flex; flex-direction: column; align-items: center; gap: 26px; }
+.vm-sc-dev { position: relative; padding: 14px; border-radius: 58px; background: linear-gradient(145deg, #2a2a30, #0a0a0c 40%, #1b1b20); box-shadow: 0 60px 120px rgba(0,0,0,.55), inset 0 0 0 2px rgba(255,255,255,.08); }
+.vm-sc-screen { position: relative; overflow: hidden; border-radius: 44px; background: #000; }
+.vm-sc-screen iframe, .vm-sc-screen > img { display: block; border: 0; width: 100%; height: 100%; object-fit: cover; }
+.vm-glare { position: absolute; inset: 0; background: linear-gradient(125deg, rgba(255,255,255,.16), transparent 32%, transparent 70%, rgba(255,255,255,.05)); pointer-events: none; }
+.vm-sc-vertical .vm-sc-screen { width: 450px; height: 800px; }
+.vm-sc-portrait .vm-sc-screen { width: 460px; height: 575px; border-radius: 30px; }
+.vm-sc-square .vm-sc-screen { width: 500px; height: 500px; border-radius: 30px; }
+.vm-sc-landscape .vm-sc-screen { width: 760px; height: 428px; border-radius: 18px; }
+.vm-sc-portrait .vm-sc-dev, .vm-sc-square .vm-sc-dev { border-radius: 42px; }
+.vm-sc-landscape .vm-sc-dev { border-radius: 28px; padding: 12px; }
+.vm-low .vm-sc-vertical .vm-sc-screen { width: 300px; height: 533px; }
+.vm-low .vm-sc-square .vm-sc-screen { width: 380px; height: 380px; }
+.vm-sc-cap { font: 600 30px var(--f-body); color: var(--muted); letter-spacing: .02em; }
+.vm-sc-sub { position: absolute; left: 90px; right: 90px; bottom: 170px; }

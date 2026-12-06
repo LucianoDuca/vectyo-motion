@@ -108,8 +108,28 @@ def validate(script: dict) -> list[str]:
     return warnings
 
 
-def render_html(script: dict, folder: pathlib.Path) -> str:
+def _embed_videos(script: dict, folder: pathlib.Path, depth: int) -> dict:
+    """showcase items with "video": "<folder>" carry that whole video inside, so it plays in the device."""
+    scenes = []
+    for s in script.get("scenes", []):
+        if s.get("type") == "showcase":
+            items = []
+            for it in s.get("items", []):
+                if isinstance(it, dict) and it.get("video"):
+                    if depth > 1:
+                        raise ScriptError("A video inside a video inside a video is one level too deep")
+                    src = find_script((folder / it["video"]).resolve())
+                    child = json.loads(src.read_text(encoding="utf-8"))
+                    it = {**it, "format": child.get("format", "vertical"), "srcdoc": render_html(child, src.parent, embed=True, _depth=depth + 1)}
+                items.append(it)
+            s = {**s, "items": items}
+        scenes.append(s)
+    return {**script, "scenes": scenes}
+
+
+def render_html(script: dict, folder: pathlib.Path, embed: bool = False, _depth: int = 0) -> str:
     script = dict(script)
+    script = _embed_videos(script, folder, _depth)
     script["theme"] = resolve_theme(script.get("theme"), folder)
     if script.get("brand", {}).get("logo"):
         script["brand"] = {**script["brand"], "logo": _inline_logos(script["brand"]["logo"], folder)}
@@ -133,6 +153,7 @@ def render_html(script: dict, folder: pathlib.Path) -> str:
 <script src="{GSAP}"></script>
 </head>
 <body>
+{"<script>window.__vmEmbed = 1; window.__vmPassive = 1;</script>" if embed else ""}
 <script type="application/json" id="vm-script">
 {data}
 </script>

@@ -3,76 +3,42 @@
   "title": "Vectyo Motion — trailer",
   "format": "vertical",
   "theme": "vectyo",
+  "bpm": 120,
   "progress": true,
+  "transition": "cut",
   "scenes": [
-    {
-      "type": "kinetic",
-      "text": "What if your next video was just *JSON?*"
-    },
-    {
-      "type": "code",
-      "title": "Write the *script*",
-      "filename": "video.json",
-      "code": "{\n  \"theme\": \"midnight\",\n  \"format\": \"vertical\",\n  \"scenes\": [\n    { \"type\": \"title\",\n      \"text\": \"Hello *world*\" },\n    { \"type\": \"stats\",\n      \"items\": [[\"1\", \"JSON file\"]] }\n  ]\n}"
-    },
-    {
-      "type": "code",
-      "title": "Run *one* command",
-      "filename": "terminal",
-      "speed": 22,
-      "code": "$ vmotion render my-video\n✓ Soundtrack ready\n✓ video.mp4 (24.8 s, with audio)"
-    },
-    {
-      "type": "title",
-      "label": "and you get",
-      "text": "Motion graphics.\n*Ready to post.*",
-      "subtitle": "1080×1920, 30 fps, music and sound effects included."
-    },
-    {
-      "type": "list",
-      "title": "Everything is *built in*",
+    { "type": "punch", "text": "Watch *this* video.", "bgs": ["base", "primary", "white"], "beats": 4 },
+    { "type": "title", "text": "Every word.\nEvery cut.\n==Every sound.==", "fill": true, "align": "left", "bg": "secondary", "beats": 6, "camera": "drift" },
+    { "type": "punch", "words": ["Nobody", "*edited*", "it."], "bgs": ["base", "primary", "base"], "beats": 4 },
+    { "type": "marquee", "drop": true, "transition": "flash", "beats": 8,
+      "rows": ["ONE TEXT FILE", "JSON → VIDEO", "OPEN SOURCE"], "text": "We ==wrote it.==" },
+    { "type": "code", "transition": "whip", "bg": "secondary", "beats": 8,
+      "title": "The script of\n==this very video==", "filename": "video.json", "speed": 60,
+      "code": "{ \"bpm\": 120,\n  \"scenes\": [\n    { \"type\": \"punch\",\n      \"text\": \"Watch *this* video.\" },\n    { \"type\": \"marquee\",\n      \"text\": \"We wrote it.\" }\n  ] }" },
+    { "type": "code", "transition": "slide", "beats": 6,
+      "title": "One command. *Done.*", "filename": "terminal", "speed": 26,
+      "code": "$ vmotion render trailer\n✓ Soundtrack ready\n✓ video.mp4 · with audio" },
+    { "type": "showcase", "transition": "wipe", "beats": 10,
+      "label": "one engine · 6 themes · 4 formats",
+      "title": "Any brand.\n==Any style.==",
       "items": [
-        [
-          "13 scene types",
-          "titles, stats, chats, code, devices, quotes…"
-        ],
-        [
-          "6 themes",
-          "or your own colours, fonts and logo"
-        ],
-        [
-          "4 formats",
-          "Reels, feed, square and YouTube"
-        ],
-        [
-          "Its own soundtrack",
-          "synthesised: no licensing headaches"
-        ]
-      ]
-    },
-    {
-      "type": "steps",
-      "title": "Made for *AI agents*",
+        { "video": "../05-restaurant", "from": 3.5 },
+        { "video": "../02-coffee-shop", "from": 4 },
+        { "video": "../06-manifesto", "from": 1.5 }
+      ] },
+    { "type": "chat", "transition": "circle", "bg": "white", "beats": 10,
+      "title": "And AI can\n==write it==", "name": "Claude", "status": "typing…",
       "items": [
-        [
-          "Ask Claude for a script",
-          "it writes video.json for you"
-        ],
-        [
-          "Review the frames",
-          "vmotion frames shows every scene"
-        ],
-        [
-          "Export",
-          "MP4 and GIF, deterministic, frame by frame"
-        ]
-      ]
-    },
-    {
-      "type": "outro",
-      "label": "open source · MIT",
-      "text": "Make videos\nlike *code*",
-      "action": "pip install vectyo-motion"
-    }
+        ["us", "Make a 30-second reel for my bakery"],
+        ["them", "Done: I wrote the script, checked every scene and rendered it."],
+        ["them", "bakery/video.mp4 ✓ vertical, with music"]
+      ] },
+    { "type": "punch", "words": ["Free.", "Open.", "For", "*everyone.*"], "bgs": ["primary", "secondary", "base", "white"], "beats": 5 },
+    { "type": "title", "transition": "zoom", "beats": 8, "camera": "pull",
+      "label": "open source · MIT", "text": "Made by ==Vectyo==\nin Mendoza.",
+      "subtitle": "An open community building with AI." },
+    { "type": "outro", "transition": "circle", "beats": 10,
+      "label": "vectyo motion", "text": "Make videos\nlike *code*",
+      "subtitle": "One JSON file. Music included.", "action": "Star it on GitHub ★" }
   ]
 }

@@ -47,7 +47,8 @@ vmotion render mi-video --gif             # MP4 con música y efectos, y un GIF
 
 ## Lo que trae
 
-- **13 tipos de escena**: `title`, `kinetic`, `intro`, `list`, `steps`, `stats`, `screens`, `code`, `quote`, `chat`, `compare`, `logo` y `outro`. Detalle en [docs/SCENES.md](docs/SCENES.md).
+- **16 tipos de escena**: `title`, `kinetic`, `punch`, `marquee`, `showcase`, `intro`, `list`, `steps`, `stats`, `screens`, `code`, `quote`, `chat`, `compare`, `logo` y `outro`. Detalle en [docs/SCENES.md](docs/SCENES.md).
+- **Cortes al ritmo (2.0)**: con `"bpm"` cada escena dura un número entero de tiempos y la música (sintetizada, sin licencias) arranca filtrada, sube y tiene su *drop* donde marcás `"drop": true`. Transiciones (`cut`, `flash`, `slide`, `zoom`, `whip`, `wipe`, `circle`), fondos de color por escena o por palabra, cámara que se mueve, títulos con máscara y `==resaltador==`, y celulares en 3D que reproducen otros videos.
 - **6 temas** (`vectyo`, `midnight`, `sunset`, `neon`, `paper` y `mono`) y temas propios con `"extends"`. Ver [docs/THEMES.md](docs/THEMES.md).
 - **4 formatos**: vertical 9:16, feed 4:5, cuadrado 1:1 y horizontal 16:9.
 - **Sonido propio**: música y efectos sintetizados, sin problemas de licencias. O tu pista en `audio/music.mp3`.

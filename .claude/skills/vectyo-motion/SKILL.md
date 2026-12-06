@@ -26,6 +26,13 @@ python -m playwright install chromium   # only the first time
 
 Start the file with `"$schema": "https://raw.githubusercontent.com/LucianoDuca/vectyo-motion/main/schema/video.schema.json"`.
 
+Make it look like a Reel from today (social videos):
+- Set `"bpm": 120` (or 100 to 128) and `"transition": "cut"`: scenes snap to whole beats and every cut lands on the music. Use `"beats"` (4 to 10) instead of `dur`.
+- Open with `punch` (one word per beat, `"bgs"` alternating `base`, `primary`, `white`) or a `title` with `"fill": true`.
+- Mark the reveal with `"drop": true` (the music drops there) and give it a `flash` or `zoom` transition. Mix `whip`, `slide`, `wipe`, `circle` on the big turns; plain `cut` elsewhere.
+- Alternate colour fields (`"bg": "secondary"`, `"primary"`, `"white"`) so consecutive scenes never look the same.
+- `==word==` for the one phrase that matters, `marquee` for energy, `showcase` to show several videos or products at once.
+
 Story rules:
 - First 2 seconds = hook: `kinetic` or `title` with a question, a bold claim or a surprising real number.
 - One idea per scene, 5 to 8 scenes, 20 to 45 s for social (up to 75 s for explainers).
@@ -34,7 +41,7 @@ Story rules:
 - End with `outro` and a concrete `action`.
 - `stats` only with real figures. `quote` only with real quotes and permission.
 
-Scenes: `title` (label, text, subtitle, size) · `kinetic` (text, pace) · `intro` (label, text) · `list` (label, title, items [[bold, detail]], style "bad") · `steps` (title, items) · `stats` (label, items [[value, text, detail]]) · `screens` (items [{title, text, frame phone|laptop, image|html, url}]) · `code` (title, filename, code, caption, speed) · `quote` (text, author) · `chat` (title, name, items [["us"|"them", msg]]) · `compare` (title, before {title, items}, after {title, items}) · `logo` (text) · `outro` (label, text, subtitle, action). Any scene accepts `dur`.
+Scenes: `punch` (text or words, bgs) · `marquee` (rows, text) · `showcase` (label, title, items [{video, from}|{image}]) · `title` (label, text, subtitle, size, fill) · `kinetic` (text, pace) · `intro` (label, text) · `list` (label, title, items [[bold, detail]], style "bad") · `steps` (title, items) · `stats` (label, items [[value, text, detail]]) · `screens` (items [{title, text, frame phone|laptop, image|html, url}]) · `code` (title, filename, code, caption, speed) · `quote` (text, author) · `chat` (title, name, items [["us"|"them", msg]]) · `compare` (title, before {title, items}, after {title, items}) · `logo` (text) · `outro` (label, text, subtitle, action). Any scene accepts `dur` or `beats`, `bg`, `transition`, `camera`, `align`, `drop`.
 
 Full reference: `docs/SCENES.md` and `docs/THEMES.md` in the repo.
 

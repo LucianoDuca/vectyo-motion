@@ -6,13 +6,48 @@ A video is a list of scenes. Each scene has a `type` and its own fields. Every s
 |---|---|
 | `dur` | Duration in seconds. If you leave it out, it is computed from how much there is to read. |
 | `className` | Extra CSS class for the scene, if you want to style it yourself. |
+| `beats` | Length in beats (needs a top-level `bpm`). |
+| `bg` | A solid colour field behind the scene: `base`, `primary`, `secondary`, `accent`, `white`, `black`, `ink` or `#hex`. Text, accents and pills switch colour to stay readable. |
+| `transition` | How this scene comes in: `cut` · `flash` · `slide` · `zoom` · `whip` · `wipe` · `circle` · `fade` (default). |
+| `camera` | How the shot moves while the scene is on: `push` (default) · `pull` · `drift` · `rise` · `none`. |
+| `drop` | `true` on the scene where the music drops (drums and bass come in, with a riser before it). |
+| `align` | `left` for editorial, left-aligned layouts. |
 
-Text conventions, everywhere: `*word*` → accent colour (italic in themes with `"emphasis": "italic"`), `\n` → new line, and each line animates on its own.
+Text conventions, everywhere: `*word*` → accent colour (italic in themes with `"emphasis": "italic"`), `==word==` → a highlighter pill that sweeps in, `~~word~~` → outlined letters, `
+` → new line (each line slides up from behind its own mask).
 
 ---
 
+### `punch`
+One word at a time, filling the whole screen, each on its own beat. The hook of a modern Reel.
+
+```json
+{ "type": "punch", "text": "Watch *this* video.", "bgs": ["base", "primary", "white"] }
+```
+`words` instead of `text` if you want to choose the splits (`["Made", "for", "*everyone.*"]`). `bgs`: a colour field per word, cycling. `pace` (seconds per word) or `wordBeats` (beats per word, with `bpm`).
+
+### `marquee`
+Giant rows of text crossing the screen in opposite directions, tilted, with an optional statement on top.
+
+```json
+{ "type": "marquee", "rows": ["ONE TEXT FILE", "JSON → VIDEO", "OPEN SOURCE"], "text": "We ==wrote it.==" }
+```
+
+### `showcase`
+Phones and screens in 3D, each one playing **another Vectyo Motion video**, live and frame-accurate. The device shape follows that video's format.
+
+```json
+{ "type": "showcase", "label": "one engine", "title": "Any brand.
+==Any style.==", "items": [
+  { "video": "../05-restaurant", "from": 3.5 },
+  { "video": "../02-coffee-shop", "from": 4 },
+  { "video": "../06-manifesto" }
+] }
+```
+`video`: the folder of another video, relative to this one. `from`: the second it starts at (it loops). Items can also use `image` or `html` like `screens`.
+
 ### `title`
-Big statement. The workhorse.
+Big statement. The workhorse. `"fill": true` makes every line grow to the full width (editorial look); pair it with `"align": "left"`.
 
 ```json
 { "type": "title", "label": "introducing", "text": "Analytics that\n*explain themselves*", "subtitle": "One line that explains it.", "size": "xl" }
@@ -122,6 +157,9 @@ Call to action: title, optional subtitle, a button-like action, your logo and th
 | `theme` | `vectyo` | A built-in name, a path to a theme `.json`, or an object (see [THEMES.md](THEMES.md)) |
 | `brand` | from theme | `{ "name", "tagline", "signature", "logo": { "horizontal", "vertical", "mark" } }` |
 | `progress` | `false` | Thin progress bar on top |
+| `bpm` | | Tempo. Scene lengths snap to whole beats and the soundtrack uses it, so cuts land on the music |
+| `transition` | `fade` | Default transition for every scene |
+| `camera` | `push` | Default camera move |
 | `tail` | `0.6` | Seconds of stillness at the end |
 | `lang` | `en` | Language of the page |
 | `scenes` | | The list of scenes |

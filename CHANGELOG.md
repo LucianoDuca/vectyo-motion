@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.0.0 — 2026-12-06
+
+The release that makes it look like a 2026 Reel.
+
+- **Cut on the beat**: `"bpm"` snaps every scene to whole beats; `"beats"` sets a scene's length in beats.
+- **Arranged soundtrack**: pads, arpeggio, bass and drums, a riser into the scene marked `"drop": true`, a short silence, an impact, and a calmer ending on the last scene. New `hit` and `swish` effects.
+- **Transitions**: `cut`, `flash`, `slide`, `zoom`, `whip` (motion blur), `wipe` (brand-colour panels), `circle` (iris) and the old `fade`. Set a default with `"transition"` or one per scene.
+- **Cameras**: every scene moves (`push` by default, `pull`, `drift`, `rise`, `none`).
+- **Colour fields**: `"bg"` on any scene, `"bgs"` per word in `punch`. Text, accents and pills are chosen to stay readable.
+- **Typography**: lines slide up from behind masks; `==word==` highlighter pills, `~~word~~` outlined words; `"fill": true` makes every line of a title span the width; `"align": "left"`.
+- **New scenes**: `punch` (one word per beat, full screen), `marquee` (giant tickers) and `showcase` (phones and screens in 3D playing other Vectyo Motion videos, frame-accurate).
+- Vignette, a new trailer, and typing that always finishes inside its scene.
+
 ## 1.1.0 — 2026-12-05
 
 - **Claude Code skill**: `vmotion skill` installs it; then ask Claude for a video or type `/vectyo-motion`. The skill writes the script, reviews its own contact sheet and renders.

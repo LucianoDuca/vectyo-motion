@@ -112,3 +112,23 @@ def test_skill_install(tmp_path):
     assert main(["skill", "--project", str(tmp_path)]) == 0
     text = (tmp_path / ".claude" / "skills" / "vectyo-motion" / "SKILL.md").read_text(encoding="utf-8")
     assert text.startswith("---") and "name: vectyo-motion" in text
+
+
+def test_showcase_carries_the_other_videos_inside(tmp_path):
+    html = render_html({"scenes": [{"type": "showcase", "items": [{"video": str(ROOT / "examples" / "06-manifesto")}]}]}, tmp_path)
+    assert "srcdoc" in html and "__vmPassive" in html
+
+
+def test_showcase_reports_a_missing_video(tmp_path):
+    with pytest.raises(ScriptError, match="No video.json"):
+        render_html({"scenes": [{"type": "showcase", "items": [{"video": "nope"}]}]}, tmp_path)
+
+
+def test_music_follows_the_script():
+    from vectyo_motion.sound import music
+    track, meta = music(12, "energetic", bpm=120, drop=4.1, end=10)
+    assert meta["drop"] == 4.0 and meta["end"] == 10.0, "drop and end snap to the beat"
+    assert track.shape[1] == 2 and abs(track).max() <= 1
+    sr = 44100
+    before, after = track[int(2 * sr):int(3.5 * sr)], track[int(5 * sr):int(6.5 * sr)]
+    assert (after ** 2).mean() > 2 * (before ** 2).mean(), "the drop should be clearly louder than the intro"

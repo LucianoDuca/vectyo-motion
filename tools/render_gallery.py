@@ -27,7 +27,7 @@ for folder in sorted((ROOT / "examples").iterdir()):
     mp4 = MEDIA / f"{folder.name}.mp4"
     # first pass without sound tells us the exact duration; then synthesise music and render for real
     info, errors, _ = export(html, mp4, until=0.1)
-    generate(folder, 60, STYLE.get(folder.name[:2], "warm"))
+    generate(folder, 60, STYLE.get(folder.name[:2], "warm"), bpm=info.get("bpm"), drop=info.get("drop"), end=info.get("end"))
     info, errors, _ = export(html, mp4)
     width = 640 if fmt == "landscape" else 360
     gif(mp4, MEDIA / f"{folder.name}.gif", width=width, fps=12)
