@@ -9,7 +9,7 @@
 Write a few lines of JSON and get an animated, ready-to-post video for Reels, TikTok, YouTube or your website,<br>with music, sound effects and your brand. No timeline, no After Effects. Built for humans **and** AI agents.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-0057B8)](LICENSE)
-[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-542F3C)](pyproject.toml)
+[![Python 3.9+](https://img.shields.io/badge/python-3.10%2B-542F3C)](pyproject.toml)
 [![CI](https://github.com/LucianoDuca/vectyo-motion/actions/workflows/ci.yml/badge.svg)](https://github.com/LucianoDuca/vectyo-motion/actions/workflows/ci.yml)
 [![Playground](https://img.shields.io/badge/try_it-in_the_browser-CCDDF1)](https://lucianoduca.github.io/vectyo-motion/playground.html)
 

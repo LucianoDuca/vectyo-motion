@@ -9,7 +9,7 @@ description = "JSON in, motion graphics out. Turn a script into an animated MP4 
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Luciano Duca" }]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 keywords = ["motion graphics", "video", "gsap", "reels", "tiktok", "animation", "json", "playwright"]
 classifiers = [
   "License :: OSI Approved :: MIT License",
