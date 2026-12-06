@@ -1,0 +1,28 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install
+        run: |
+          pip install -e .
+          python -m playwright install --with-deps chromium
+      - name: Website is in sync with the engine
+        run: python tools/sync_site.py --check
+      - name: Every example builds and renders
+        run: |
+          for d in examples/*/; do vmotion frames "$d"; done
+      - name: Export a short MP4
+        run: vmotion render examples/04-dev-tool --until 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: contact-sheets
+          path: |
+            examples/*/frames.png
+            examples/04-dev-tool/video.mp4
