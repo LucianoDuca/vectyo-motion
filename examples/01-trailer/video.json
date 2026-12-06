@@ -1,4 +1,5 @@
 {
+  "$schema": "https://raw.githubusercontent.com/LucianoDuca/vectyo-motion/main/schema/video.schema.json",
   "title": "Vectyo Motion — trailer",
   "format": "vertical",
   "theme": "vectyo",

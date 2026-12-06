@@ -1,21 +1,65 @@
 {
+  "$schema": "https://raw.githubusercontent.com/LucianoDuca/vectyo-motion/main/schema/video.schema.json",
   "title": "Café Lumbre — order ahead",
   "format": "portrait",
   "theme": "paper",
-  "brand": { "name": "LUMBRE", "tagline": "café de barrio", "signature": "A sample brand made with Vectyo Motion" },
+  "brand": {
+    "name": "LUMBRE",
+    "tagline": "café de barrio",
+    "signature": "A sample brand made with Vectyo Motion"
+  },
   "scenes": [
-    { "type": "intro", "label": "presents", "text": "Order *before*\nyou arrive" },
-    { "type": "chat", "title": "It's this *easy*", "name": "Café Lumbre", "items": [
-      ["them", "Morning! A flat white and a croissant for 8:15?"],
-      ["us", "Done! It'll be waiting on the counter."],
-      ["them", "You're the best"]
-    ] },
-    { "type": "list", "title": "Why our regulars *love it*", "items": [
-      ["No queue", "your order is ready when you walk in"],
-      ["Your usual, saved", "one tap to repeat it"],
-      ["Stamps on every cup", "the 10th one is on us"]
-    ] },
-    { "type": "quote", "text": "I *never* wait in line anymore.", "author": "A regular, every morning" },
-    { "type": "outro", "text": "See you\n*tomorrow*", "action": "Order on WhatsApp" }
+    {
+      "type": "intro",
+      "label": "presents",
+      "text": "Order *before*\nyou arrive"
+    },
+    {
+      "type": "chat",
+      "title": "It's this *easy*",
+      "name": "Café Lumbre",
+      "items": [
+        [
+          "them",
+          "Morning! A flat white and a croissant for 8:15?"
+        ],
+        [
+          "us",
+          "Done! It'll be waiting on the counter."
+        ],
+        [
+          "them",
+          "You're the best"
+        ]
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Why our regulars *love it*",
+      "items": [
+        [
+          "No queue",
+          "your order is ready when you walk in"
+        ],
+        [
+          "Your usual, saved",
+          "one tap to repeat it"
+        ],
+        [
+          "Stamps on every cup",
+          "the 10th one is on us"
+        ]
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "I *never* wait in line anymore.",
+      "author": "A regular, every morning"
+    },
+    {
+      "type": "outro",
+      "text": "See you\n*tomorrow*",
+      "action": "Order on WhatsApp"
+    }
   ]
 }

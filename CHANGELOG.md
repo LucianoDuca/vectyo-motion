@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 — 2026-12-05
+
+- **Claude Code skill**: `vmotion skill` installs it; then ask Claude for a video or type `/vectyo-motion`. The skill writes the script, reviews its own contact sheet and renders.
+- **JSON Schema** (`schema/video.schema.json`): autocompletion and typo checking in VS Code and other editors. `vmotion new` adds the `$schema` line for you.
+- **Test suite** (35 tests): themes, validation, schema, and frame-repeatability checks in a real browser. CI runs on Python 3.9 and 3.13.
+- Fix: scenes start from the same state whether you play forward or seek backwards, so a frame always renders the same.
+
 ## 1.0.0 — 2026-12-05
 
 First public release.
@@ -9,5 +16,5 @@ First public release.
 - 4 animated backdrops: `beams`, `aurora`, `grid`, `solid`.
 - 4 formats: vertical 9:16, portrait 4:5, square 1:1, landscape 16:9.
 - `vmotion` CLI: `new`, `build`, `preview`, `frames`, `sound`, `export`, `render`, `themes`, `scenes`.
-- Deterministic frame-by-frame export to MP4 and GIF, with a synthesised soundtrack and sound cues.
+- Frame-accurate, repeatable export to MP4 and GIF, with a synthesised soundtrack and sound cues.
 - Browser playground on GitHub Pages that runs the same engine.

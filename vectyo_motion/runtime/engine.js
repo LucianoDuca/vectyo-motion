@@ -389,7 +389,8 @@
     var dur = e.dur || +type.dur(e).toFixed(2);
     var n = el('section', 'vm-scene vm-scene-' + e.type + (e.className ? ' ' + e.className : ''), type.build(e));
     layers.appendChild(n);
-    tl.set(n, { opacity: 0 }, 0);
+    // y and blur are set from second 0 so the scene is always in the same state when seeking back and forth
+    tl.set(n, { opacity: 0, y: 0, filter: 'blur(0px)' }, 0);
     tl.set(n, { opacity: 1 }, t);
     type.animate(n, e, t, dur);
     cue(i === 0 ? .15 : t, 'whoosh', i === 0 ? .3 : .42);

@@ -1,5 +1,6 @@
 {
  "01-trailer": {
+  "$schema": "https://raw.githubusercontent.com/LucianoDuca/vectyo-motion/main/schema/video.schema.json",
   "title": "Vectyo Motion — trailer",
   "format": "vertical",
   "theme": "vectyo",
@@ -77,6 +78,7 @@
   ]
  },
  "02-coffee-shop": {
+  "$schema": "https://raw.githubusercontent.com/LucianoDuca/vectyo-motion/main/schema/video.schema.json",
   "title": "Café Lumbre — order ahead",
   "format": "portrait",
   "theme": "paper",
@@ -141,6 +143,7 @@
   ]
  },
  "03-saas-launch": {
+  "$schema": "https://raw.githubusercontent.com/LucianoDuca/vectyo-motion/main/schema/video.schema.json",
   "title": "Orbit — launch video",
   "format": "landscape",
   "theme": "midnight",
@@ -226,6 +229,7 @@
   ]
  },
  "04-dev-tool": {
+  "$schema": "https://raw.githubusercontent.com/LucianoDuca/vectyo-motion/main/schema/video.schema.json",
   "title": "shipit — a CLI demo",
   "format": "square",
   "theme": "neon",
@@ -268,6 +272,7 @@
   ]
  },
  "05-restaurant": {
+  "$schema": "https://raw.githubusercontent.com/LucianoDuca/vectyo-motion/main/schema/video.schema.json",
   "title": "Brasa — weekend menu",
   "format": "vertical",
   "theme": "sunset",
@@ -330,6 +335,7 @@
   ]
  },
  "06-manifesto": {
+  "$schema": "https://raw.githubusercontent.com/LucianoDuca/vectyo-motion/main/schema/video.schema.json",
   "title": "Manifesto",
   "format": "vertical",
   "theme": "mono",

@@ -7,6 +7,7 @@
   vmotion sound my-video [--style warm|energetic|calm]            synthesise music and sound effects
   vmotion export my-video [out.mp4] [--gif] [--until 5]           render to MP4 (and GIF)
   vmotion render my-video                                         build + sound + export, all in one
+  vmotion skill [--project .]                                     install the Claude Code skill
   vmotion themes | scenes                                         list built-in themes and scene types
 """
 from __future__ import annotations
@@ -44,6 +45,7 @@ def _bar(i, total):
 
 
 TEMPLATE = {
+    "$schema": "https://raw.githubusercontent.com/LucianoDuca/vectyo-motion/main/schema/video.schema.json",
     "title": "My first Vectyo Motion video",
     "format": "vertical",
     "theme": "vectyo",
@@ -161,6 +163,18 @@ def cmd_render(a):
     return cmd_export(a)
 
 
+def cmd_skill(a):
+    """Install the Claude Code skill so you can just ask Claude for a video."""
+    src = pathlib.Path(__file__).resolve().parent / "skill" / "SKILL.md"
+    base = pathlib.Path(a.project).resolve() / ".claude" if a.project else pathlib.Path.home() / ".claude"
+    dest = base / "skills" / "vectyo-motion" / "SKILL.md"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
+    ok(f"Claude Code skill installed at {dest}")
+    info('Now open Claude Code and ask: "make a 30-second reel about …" or type /vectyo-motion')
+    return 0
+
+
 def cmd_themes(a):
     for name, t in available_themes().items():
         sw = " ".join(_c(f"38;2;{int(t[k][1:3], 16)};{int(t[k][3:5], 16)};{int(t[k][5:7], 16)}", "●") for k in ("background", "primary", "accent", "beam1"))
@@ -193,6 +207,8 @@ def main(argv=None):
         s.add_argument("--fps", type=int); s.add_argument("--until", type=float, help="only the first N seconds")
         s.add_argument("--gif", action="store_true", help="also write a GIF"); s.add_argument("--gif-width", type=int, default=480)
         s.add_argument("--style", default="warm", choices=["warm", "energetic", "calm"]); s.set_defaults(fn=fn)
+    s = sub.add_parser("skill", help="install the Claude Code skill"); s.add_argument("--project", help="install into this project instead of ~/.claude")
+    s.set_defaults(fn=cmd_skill)
     sub.add_parser("themes", help="list built-in themes").set_defaults(fn=cmd_themes)
     sub.add_parser("scenes", help="list scene types").set_defaults(fn=cmd_scenes)
     a = p.parse_args(argv)

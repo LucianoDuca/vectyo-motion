@@ -1,0 +1,477 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/LucianoDuca/vectyo-motion/main/schema/video.schema.json",
+  "title": "Vectyo Motion video script",
+  "description": "A video.json for Vectyo Motion. Add \"$schema\" pointing here to get autocompletion and validation in your editor.",
+  "type": "object",
+  "required": [
+    "scenes"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "description": "Page title and metadata."
+    },
+    "format": {
+      "enum": [
+        "vertical",
+        "portrait",
+        "square",
+        "landscape"
+      ],
+      "default": "vertical",
+      "description": "vertical 1080×1920 (Reels, TikTok) · portrait 1080×1350 (feed) · square 1080×1080 · landscape 1920×1080 (YouTube)."
+    },
+    "fps": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 120,
+      "default": 30
+    },
+    "theme": {
+      "description": "A built-in theme, a path to a theme .json, or an object that extends one.",
+      "anyOf": [
+        {
+          "enum": [
+            "vectyo",
+            "midnight",
+            "sunset",
+            "neon",
+            "paper",
+            "mono"
+          ]
+        },
+        {
+          "type": "string",
+          "pattern": "\\.json$"
+        },
+        {
+          "$ref": "#/$defs/theme"
+        }
+      ]
+    },
+    "brand": {
+      "$ref": "#/$defs/brand"
+    },
+    "progress": {
+      "type": "boolean",
+      "default": false,
+      "description": "Thin progress bar on top (great for Reels)."
+    },
+    "signature": {
+      "type": "string",
+      "description": "Small line at the bottom of the outro. Overrides brand.signature."
+    },
+    "tail": {
+      "type": "number",
+      "minimum": 0,
+      "default": 0.6,
+      "description": "Seconds of stillness at the end."
+    },
+    "lang": {
+      "type": "string",
+      "default": "en"
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/scene"
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "description": "*word* = accent colour · \\n = new line"
+    },
+    "pairs": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "maxItems": 3
+          }
+        ]
+      }
+    },
+    "brand": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "tagline": {
+          "type": "string"
+        },
+        "signature": {
+          "type": "string"
+        },
+        "logo": {
+          "type": "object",
+          "properties": {
+            "horizontal": {
+              "type": "string"
+            },
+            "vertical": {
+              "type": "string"
+            },
+            "mark": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "theme": {
+      "type": "object",
+      "properties": {
+        "extends": {
+          "enum": [
+            "vectyo",
+            "midnight",
+            "sunset",
+            "neon",
+            "paper",
+            "mono"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "background": {
+          "$ref": "#/$defs/color"
+        },
+        "text": {
+          "$ref": "#/$defs/color"
+        },
+        "primary": {
+          "$ref": "#/$defs/color"
+        },
+        "onPrimary": {
+          "$ref": "#/$defs/color"
+        },
+        "accent": {
+          "$ref": "#/$defs/color"
+        },
+        "muted": {
+          "$ref": "#/$defs/color"
+        },
+        "beam1": {
+          "$ref": "#/$defs/color"
+        },
+        "beam2": {
+          "$ref": "#/$defs/color"
+        },
+        "surface": {
+          "$ref": "#/$defs/color"
+        },
+        "screen": {
+          "$ref": "#/$defs/color"
+        },
+        "fontDisplay": {
+          "type": "string",
+          "description": "Any Google Fonts family."
+        },
+        "fontBody": {
+          "type": "string"
+        },
+        "fontMono": {
+          "type": "string"
+        },
+        "displayWeight": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 900
+        },
+        "emphasis": {
+          "enum": [
+            "normal",
+            "italic"
+          ]
+        },
+        "backdrop": {
+          "enum": [
+            "beams",
+            "aurora",
+            "grid",
+            "solid"
+          ]
+        },
+        "glow": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "grain": {
+          "type": "boolean"
+        },
+        "bigLetter": {
+          "type": "boolean"
+        },
+        "googleFonts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "brand": {
+          "$ref": "#/$defs/brand"
+        }
+      },
+      "additionalProperties": false
+    },
+    "color": {
+      "type": "string",
+      "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+    },
+    "scene": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "title",
+            "kinetic",
+            "intro",
+            "list",
+            "steps",
+            "stats",
+            "screens",
+            "code",
+            "quote",
+            "chat",
+            "compare",
+            "logo",
+            "outro"
+          ],
+          "description": "title · kinetic · intro · list · steps · stats · screens · code · quote · chat · compare · logo · outro"
+        },
+        "dur": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Duration in seconds. Automatic if omitted."
+        },
+        "className": {
+          "type": "string"
+        },
+        "label": {
+          "$ref": "#/$defs/text"
+        },
+        "text": {
+          "$ref": "#/$defs/text"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "subtitle": {
+          "$ref": "#/$defs/text"
+        },
+        "size": {
+          "enum": [
+            "xl",
+            "l",
+            "m",
+            "s"
+          ]
+        },
+        "pace": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "kinetic: seconds between words."
+        },
+        "items": {},
+        "style": {
+          "enum": [
+            "bad"
+          ]
+        },
+        "code": {
+          "type": "string"
+        },
+        "filename": {
+          "type": "string"
+        },
+        "caption": {
+          "$ref": "#/$defs/text"
+        },
+        "speed": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "code: characters per second."
+        },
+        "author": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "before": {
+          "$ref": "#/$defs/block"
+        },
+        "after": {
+          "$ref": "#/$defs/block"
+        },
+        "action": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "title",
+                  "kinetic",
+                  "intro",
+                  "quote"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "text"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "list",
+                  "steps",
+                  "stats",
+                  "chat"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "items"
+            ],
+            "properties": {
+              "items": {
+                "$ref": "#/$defs/pairs"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "screens"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "items"
+            ],
+            "properties": {
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/screen"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "code"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "code"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "compare"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "before",
+              "after"
+            ]
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "block": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "items": {
+          "$ref": "#/$defs/pairs"
+        }
+      }
+    },
+    "screen": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "text": {
+          "$ref": "#/$defs/text"
+        },
+        "frame": {
+          "enum": [
+            "phone",
+            "laptop"
+          ],
+          "default": "phone"
+        },
+        "image": {
+          "type": "string",
+          "description": "A screenshot, relative to the video folder."
+        },
+        "html": {
+          "type": "string",
+          "description": "HTML built with the ui-* classes."
+        },
+        "url": {
+          "type": "string",
+          "description": "laptop: text in the address bar."
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

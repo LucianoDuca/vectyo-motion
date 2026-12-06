@@ -1,19 +1,86 @@
 {
+  "$schema": "https://raw.githubusercontent.com/LucianoDuca/vectyo-motion/main/schema/video.schema.json",
   "title": "Orbit — launch video",
   "format": "landscape",
   "theme": "midnight",
   "progress": true,
-  "brand": { "name": "ORBIT", "tagline": "analytics", "signature": "orbit.example · A sample brand made with Vectyo Motion" },
+  "brand": {
+    "name": "ORBIT",
+    "tagline": "analytics",
+    "signature": "orbit.example · A sample brand made with Vectyo Motion"
+  },
   "scenes": [
-    { "type": "title", "label": "introducing", "text": "Analytics that\n*explain themselves*", "subtitle": "Orbit turns your dashboards into plain-language answers." },
-    { "type": "screens", "label": "the product", "items": [
-      { "title": "Ask *anything*", "text": "\"Why did sign-ups drop on Tuesday?\"", "frame": "laptop", "url": "app.orbit.example",
-        "html": "<div class='ui-center' style='padding-top:26px'><div class='ui-mini'>Weekly sign-ups</div><div class='ui-big'>4,812</div></div><div class='ui-chart'><i style='height:40%'></i><i style='height:55%'></i><i style='height:32%'></i><i style='height:70%'></i><i style='height:62%'></i><i style='height:88%'></i><i style='height:96%'></i></div><div class='ui-list' style='margin-top:14px'><div class='r'><span>Tuesday dip<small>email outage, 3 h</small></span><b>−18%</b></div><div class='r'><span>Recovery<small>after the fix</small></span><b>+31%</b></div></div>" },
-      { "title": "On your *phone*", "text": "Alerts that tell you what changed and why.", "frame": "phone",
-        "html": "<div class='ui-nav'><span class='ui-mini'>Orbit</span><span class='ui-avatar'>A</span></div><div class='ui-hello'>Good morning<b>3 things changed</b></div><div class='ui-card'><div class='ui-mini'>Revenue</div><div class='ui-big'>+12%</div><div class='ui-bar'><i style='width:72%'></i></div><div class='ui-text'>Driven by <b>annual plans</b> in Brazil.</div></div><div class='ui-btn'>See the full story</div>" }
-    ] },
-    { "type": "stats", "label": "in the beta", "items": [["3", "minutes to the first insight", "connect a source, ask a question"], ["40", "integrations", "Postgres, Stripe, GA4 and more"]] },
-    { "type": "compare", "title": "Your Monday, *rewritten*", "before": { "title": "Before", "items": [["Six dashboards"], ["A spreadsheet per question"]] }, "after": { "title": "With Orbit", "items": [["One question"], ["One clear answer"]] } },
-    { "type": "outro", "text": "Stop reading charts.\n*Start asking.*", "action": "Join the waitlist" }
+    {
+      "type": "title",
+      "label": "introducing",
+      "text": "Analytics that\n*explain themselves*",
+      "subtitle": "Orbit turns your dashboards into plain-language answers."
+    },
+    {
+      "type": "screens",
+      "label": "the product",
+      "items": [
+        {
+          "title": "Ask *anything*",
+          "text": "\"Why did sign-ups drop on Tuesday?\"",
+          "frame": "laptop",
+          "url": "app.orbit.example",
+          "html": "<div class='ui-center' style='padding-top:26px'><div class='ui-mini'>Weekly sign-ups</div><div class='ui-big'>4,812</div></div><div class='ui-chart'><i style='height:40%'></i><i style='height:55%'></i><i style='height:32%'></i><i style='height:70%'></i><i style='height:62%'></i><i style='height:88%'></i><i style='height:96%'></i></div><div class='ui-list' style='margin-top:14px'><div class='r'><span>Tuesday dip<small>email outage, 3 h</small></span><b>−18%</b></div><div class='r'><span>Recovery<small>after the fix</small></span><b>+31%</b></div></div>"
+        },
+        {
+          "title": "On your *phone*",
+          "text": "Alerts that tell you what changed and why.",
+          "frame": "phone",
+          "html": "<div class='ui-nav'><span class='ui-mini'>Orbit</span><span class='ui-avatar'>A</span></div><div class='ui-hello'>Good morning<b>3 things changed</b></div><div class='ui-card'><div class='ui-mini'>Revenue</div><div class='ui-big'>+12%</div><div class='ui-bar'><i style='width:72%'></i></div><div class='ui-text'>Driven by <b>annual plans</b> in Brazil.</div></div><div class='ui-btn'>See the full story</div>"
+        }
+      ]
+    },
+    {
+      "type": "stats",
+      "label": "in the beta",
+      "items": [
+        [
+          "3",
+          "minutes to the first insight",
+          "connect a source, ask a question"
+        ],
+        [
+          "40",
+          "integrations",
+          "Postgres, Stripe, GA4 and more"
+        ]
+      ]
+    },
+    {
+      "type": "compare",
+      "title": "Your Monday, *rewritten*",
+      "before": {
+        "title": "Before",
+        "items": [
+          [
+            "Six dashboards"
+          ],
+          [
+            "A spreadsheet per question"
+          ]
+        ]
+      },
+      "after": {
+        "title": "With Orbit",
+        "items": [
+          [
+            "One question"
+          ],
+          [
+            "One clear answer"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "outro",
+      "text": "Stop reading charts.\n*Start asking.*",
+      "action": "Join the waitlist"
+    }
   ]
 }

@@ -7,7 +7,7 @@ Thanks for wanting to help! Vectyo Motion is small on purpose: one engine file, 
 ```bash
 git clone https://github.com/LucianoDuca/vectyo-motion
 cd vectyo-motion
-pip install -e .
+pip install -e ".[dev]"
 python -m playwright install chromium
 vmotion frames examples/01-trailer     # should write examples/01-trailer/frames.png
 ```
@@ -27,12 +27,13 @@ vmotion frames examples/01-trailer     # should write examples/01-trailer/frames
 
 1. Add it to `TYPES` in `engine.js` with `dur`, `build` and `animate`. Animate **only** through the shared `tl` timeline (never `setTimeout` or CSS animations), so export stays deterministic.
 2. Style it in `engine.css`, including the `.vm-low` (short formats) and `.vm-wide` (landscape) variants.
-3. Register it in `vectyo_motion/scenes.py` and document it in `docs/SCENES.md` and `docs/AI.md`.
+3. Register it in `vectyo_motion/scenes.py` and `schema/video.schema.json`, and document it in `docs/SCENES.md`, `docs/AI.md` and the skill (`.claude/skills/vectyo-motion/SKILL.md`, copied to `vectyo_motion/skill/`).
 4. Use it in an example and check `vmotion frames` in at least the vertical and landscape formats.
 
 ## Before opening a pull request
 
 ```bash
+pytest                                  # 35 tests, a few seconds
 python tools/sync_site.py               # refresh docs/vm for the playground
 for d in examples/*/; do vmotion frames "$d"; done
 ```

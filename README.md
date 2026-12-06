@@ -114,6 +114,17 @@ Claude › Writing video.json with the sunset theme: intro → list → stats �
          $ vmotion render bakery   → bakery/video.mp4
 ```
 
+### Use it from Claude Code
+
+```bash
+vmotion skill          # installs the skill in ~/.claude/skills (or --project . for just this project)
+```
+
+Then ask Claude Code *"make a 30-second reel about our new sourdough"* or type `/vectyo-motion`. The [skill](.claude/skills/vectyo-motion/SKILL.md) writes the script, reviews its own contact sheet and renders the MP4. If you clone this repo and open it in Claude Code, the skill is already there.
+
+Editors also get autocompletion and validation: start your `video.json` with
+`"$schema": "https://raw.githubusercontent.com/LucianoDuca/vectyo-motion/main/schema/video.schema.json"` (`vmotion new` does it for you).
+
 ## Commands
 
 | Command | |
@@ -124,6 +135,7 @@ Claude › Writing video.json with the sunset theme: intro → list → stats �
 | `vmotion sound <folder> [--style warm\|energetic\|calm]` | Synthesise a music bed and whoosh / pop / click effects |
 | `vmotion export <folder> [out.mp4] [--gif] [--until 5] [--fps 60]` | Render to MP4 (and GIF) |
 | `vmotion render <folder>` | All of the above in one go |
+| `vmotion skill [--project .]` | Install the Claude Code skill |
 | `vmotion themes` · `vmotion scenes` | Cheat sheets |
 
 Want your own music? Drop it in `my-video/audio/music.mp3`. Sound effects (`whoosh`, `pop`, `click`) are picked up from the same folder.
@@ -141,7 +153,7 @@ flowchart LR
 
 1. The script becomes a single, self-contained HTML page: engine, styles, theme and logos inlined.
 2. Every scene adds tweens to one paused [GSAP](https://gsap.com) timeline and drops sound cues (`whoosh` on cuts, `pop` on bullets, `click` on taps).
-3. The exporter seeks that timeline to the exact time of each frame and takes a screenshot. **No real-time playback, no dropped frames:** the output is deterministic, at any fps.
+3. The exporter seeks that timeline to the exact time of each frame and takes a screenshot. **No real-time playback, no dropped frames:** every frame is exact and repeatable, at any fps.
 4. ffmpeg encodes the frames and mixes the music and cues at their timestamps.
 
 The same page powers the [playground](https://lucianoduca.github.io/vectyo-motion/playground.html), so what you see in the browser is exactly what you export.

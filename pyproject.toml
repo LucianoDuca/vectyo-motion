@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vectyo-motion"
-version = "1.0.0"
+version = "1.1.0"
 description = "JSON in, motion graphics out. Turn a script into an animated MP4 for Reels, TikTok, YouTube and the web."
 readme = "README.md"
 license = { text = "MIT" }
@@ -19,6 +19,9 @@ classifiers = [
 ]
 dependencies = ["playwright>=1.40", "imageio-ffmpeg>=0.4", "numpy>=1.24", "pillow>=10"]
 
+[project.optional-dependencies]
+dev = ["pytest>=7", "jsonschema>=4"]
+
 [project.urls]
 Homepage = "https://lucianoduca.github.io/vectyo-motion/"
 Source = "https://github.com/LucianoDuca/vectyo-motion"
@@ -29,5 +32,8 @@ vmotion = "vectyo_motion.cli:main"
 [tool.setuptools]
 packages = ["vectyo_motion"]
 
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
 [tool.setuptools.package-data]
-vectyo_motion = ["runtime/*", "themes/*.json", "themes/*/*"]
+vectyo_motion = ["runtime/*", "themes/*.json", "themes/*/*", "skill/*"]
