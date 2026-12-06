@@ -1,0 +1,7 @@
+{
+  "name": "Midnight",
+  "description": "Deep navy with a breathing aurora. Great for SaaS, tech and product launches.",
+  "background": "#070B16", "text": "#FFFFFF", "primary": "#4F7CFF", "onPrimary": "#FFFFFF", "accent": "#9FD3FF",
+  "beam1": "#3A2CFF", "beam2": "#00C2FF", "muted": "#8A93A8", "screen": "#0E1424",
+  "fontDisplay": "Space Grotesk", "fontBody": "Inter", "displayWeight": 700, "backdrop": "aurora"
+}

@@ -1,0 +1,16 @@
+Vectyo Motion
+Copyright (c) 2026 Luciano Duca and the Vectyo community
+
+The source code of this project is licensed under the MIT License (see LICENSE).
+
+The Vectyo name, the Vectyo logo and the Vectyo mark, including the files in
+vectyo_motion/themes/vectyo/, are trademarks of Vectyo and are NOT licensed under
+the MIT License. You may use the "vectyo" theme to make videos that say they were
+made with Vectyo Motion, but you may not use the Vectyo name or logos to represent
+your own products or services, or in a way that suggests endorsement by Vectyo.
+To use the engine for your own brand, pick another theme or set your own "brand".
+
+The sample brands in examples/ (Lumbre, Orbit, shipit, Brasa, Studio) are fictional.
+
+GSAP is loaded at runtime from its CDN and is distributed under its own license:
+https://gsap.com/standard-license/

@@ -1,0 +1,7 @@
+{
+  "name": "Neon",
+  "description": "Retro synth grid and mint neon. For developers, gaming and anything that should feel fast.",
+  "background": "#05060A", "text": "#FFFFFF", "primary": "#00F5A0", "onPrimary": "#05060A", "accent": "#00F5A0",
+  "beam1": "#7B2FF7", "beam2": "#00F5A0", "muted": "#8C8FA3", "screen": "#0B0D14",
+  "fontDisplay": "Unbounded", "fontBody": "Inter", "displayWeight": 700, "backdrop": "grid"
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Paper",
+  "description": "A light, editorial theme: warm paper, serif headlines in italics and a tomato red accent.",
+  "background": "#F3EEE4", "text": "#17140F", "primary": "#E2482D", "onPrimary": "#FFFFFF", "accent": "#C23A1F",
+  "beam1": "#F7B267", "beam2": "#F4845F", "muted": "#7D756A", "screen": "#1C1A17",
+  "fontDisplay": "Fraunces", "fontBody": "Inter", "displayWeight": 600, "emphasis": "italic", "surface": "#FFFFFF", "bigLetter": true, "glow": 0.35, "backdrop": "aurora",
+  "googleFonts": ["Fraunces:ital,wght@0,400;0,600;0,700;1,400;1,600"]
+}

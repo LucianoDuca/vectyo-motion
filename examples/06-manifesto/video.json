@@ -1,0 +1,12 @@
+{
+  "title": "Manifesto",
+  "format": "vertical",
+  "theme": "mono",
+  "brand": { "name": "STUDIO", "signature": "A sample brand made with Vectyo Motion" },
+  "scenes": [
+    { "type": "kinetic", "text": "Small businesses deserve *great* design", "pace": 0.34 },
+    { "type": "kinetic", "text": "Not someday. *Today.*", "pace": 0.4 },
+    { "type": "title", "text": "Good tools\nshould be *free*", "subtitle": "So we opened ours." },
+    { "type": "logo", "text": "made with Vectyo Motion" }
+  ]
+}

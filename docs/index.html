@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vectyo Motion — JSON in, motion graphics out</title>
+<meta name="description" content="Open-source engine that turns a JSON script into animated videos for Reels, TikTok, YouTube and the web. 13 scene types, 6 themes, MP4 + GIF export, built for AI agents.">
+<meta property="og:title" content="Vectyo Motion — JSON in, motion graphics out">
+<meta property="og:description" content="Turn a JSON script into a ready-to-post motion graphics video. Open source, MIT.">
+<meta property="og:image" content="media/01-trailer.gif">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 113 90'%3E%3Cpath fill='%23CCDDF1' d='M0 0h40l37 45-37 45H0l37-45zM52 0h24l37 45-37 45H52l37-45z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="glow g1"></div><div class="glow g2"></div>
+
+<header class="nav">
+  <a class="logo" href="./"><svg viewBox="0 0 113 90" aria-hidden="true"><path d="M0 0h40l37 45-37 45H0l37-45zM52 0h24l37 45-37 45H52l37-45z"/></svg><span>Vectyo Motion</span></a>
+  <nav>
+    <a href="#gallery">Gallery</a>
+    <a href="#how">How it works</a>
+    <a href="playground.html">Playground</a>
+    <a class="gh" href="https://github.com/LucianoDuca/vectyo-motion">GitHub ↗</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="pill"><i></i> Open source · MIT · v1.0</div>
+      <h1>JSON in.<br><span class="grad">Motion graphics out.</span></h1>
+      <p class="lead">Write a few lines of JSON. Get an animated, ready-to-post video for Reels, TikTok, YouTube or your website — with music, sound effects and your brand. No timeline. No After Effects. Perfect for AI agents.</p>
+      <div class="cta">
+        <a class="btn primary" href="playground.html">Try it in the browser →</a>
+        <button class="btn code" data-copy="pip install git+https://github.com/LucianoDuca/vectyo-motion">
+          <span>$ pip install git+https://github.com/LucianoDuca/vectyo-motion</span><b>Copy</b>
+        </button>
+      </div>
+      <ul class="facts">
+        <li><b>13</b> scene types</li>
+        <li><b>6</b> themes</li>
+        <li><b>4</b> formats</li>
+        <li><b>1</b> JSON file</li>
+      </ul>
+    </div>
+    <div class="hero-phone">
+      <div class="phone"><video src="media/01-trailer.mp4" poster="media/01-trailer.gif" autoplay muted loop playsinline></video></div>
+      <button class="sound" type="button" aria-label="Turn sound on">🔈 Sound on</button>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <h2>Three steps. <span class="grad">That's the whole workflow.</span></h2>
+    <div class="steps">
+      <article>
+        <span class="n">1</span>
+        <h3>Write the script</h3>
+        <p>Scenes, text and timing in plain JSON. Or ask Claude to write it for you.</p>
+<pre><code>{
+  <k>"theme"</k>: <s>"midnight"</s>,
+  <k>"format"</k>: <s>"vertical"</s>,
+  <k>"scenes"</k>: [
+    { <k>"type"</k>: <s>"kinetic"</s>,
+      <k>"text"</k>: <s>"Hello *world*"</s> },
+    { <k>"type"</k>: <s>"stats"</s>,
+      <k>"items"</k>: [[<s>"40"</s>, <s>"integrations"</s>]] }
+  ]
+}</code></pre>
+      </article>
+      <article>
+        <span class="n">2</span>
+        <h3>Preview &amp; review</h3>
+        <p>Scrub it in the browser, or get a contact sheet of every scene before you render.</p>
+<pre><code><c>$</c> vmotion preview my-video
+<c>$</c> vmotion frames my-video
+<g>✓</g> 24.8 s · contact sheet at frames.png</code></pre>
+      </article>
+      <article>
+        <span class="n">3</span>
+        <h3>Render</h3>
+        <p>Frame-by-frame, deterministic MP4 with a synthesised soundtrack. GIF too.</p>
+<pre><code><c>$</c> vmotion render my-video --gif
+<g>✓</g> Soundtrack ready
+<g>✓</g> video.mp4 (24.8 s, with audio)
+<g>✓</g> video.gif</code></pre>
+      </article>
+    </div>
+  </section>
+
+  <section class="gallery" id="gallery">
+    <h2>Six themes. <span class="grad">Four formats.</span> One engine.</h2>
+    <p class="sub">Every video below is a single <code>video.json</code> in the <a href="https://github.com/LucianoDuca/vectyo-motion/tree/main/examples">examples folder</a>. Hover to play.</p>
+    <div class="grid">
+      <figure class="v"><video src="media/02-coffee-shop.mp4" muted loop playsinline preload="metadata"></video><figcaption><b>Paper</b> · portrait 4:5 · chat, list, quote</figcaption></figure>
+      <figure class="v wide"><video src="media/03-saas-launch.mp4" muted loop playsinline preload="metadata"></video><figcaption><b>Midnight</b> · landscape 16:9 · devices, stats, compare</figcaption></figure>
+      <figure class="v"><video src="media/04-dev-tool.mp4" muted loop playsinline preload="metadata"></video><figcaption><b>Neon</b> · square 1:1 · kinetic type, live code</figcaption></figure>
+      <figure class="v tall"><video src="media/05-restaurant.mp4" muted loop playsinline preload="metadata"></video><figcaption><b>Sunset</b> · vertical 9:16 · phone mockup, counters</figcaption></figure>
+      <figure class="v tall"><video src="media/06-manifesto.mp4" muted loop playsinline preload="metadata"></video><figcaption><b>Mono</b> · vertical 9:16 · pure typography</figcaption></figure>
+      <figure class="v tall"><video src="media/01-trailer.mp4" muted loop playsinline preload="metadata"></video><figcaption><b>Vectyo</b> · vertical 9:16 · the trailer</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="scenes">
+    <h2>13 scene types, <span class="grad">ready to animate.</span></h2>
+    <div class="chips">
+      <span><b>title</b> big statements</span><span><b>kinetic</b> word-by-word type</span><span><b>intro</b> your logo, big</span>
+      <span><b>list</b> benefits</span><span><b>steps</b> how it works</span><span><b>stats</b> counting numbers</span>
+      <span><b>screens</b> phone &amp; laptop</span><span><b>code</b> live typing</span><span><b>quote</b> testimonials</span>
+      <span><b>chat</b> conversations</span><span><b>compare</b> before / after</span><span><b>logo</b> sign-off</span><span><b>outro</b> call to action</span>
+    </div>
+  </section>
+
+  <section class="ai">
+    <div>
+      <h2>Built for <span class="grad">AI agents.</span></h2>
+      <p>Timelines are hard for an AI. JSON isn't. Give Claude, or any agent, the scene list and it writes the whole video. The engine takes care of timing, easing, layout and fitting long titles. <code>vmotion frames</code> gives the agent a contact sheet to check its own work.</p>
+    </div>
+<pre class="prompt"><code><c>You</c> › Make a 30-second vertical video for my
+       bakery's new sourdough. Warm and friendly.
+
+<c>Claude</c> › Writing video.json with the sunset theme:
+         intro → list → stats → quote → outro.
+         <g>✓</g> vmotion render bakery
+         <g>✓</g> bakery/video.mp4 (29.4 s, with audio)</code></pre>
+  </section>
+
+  <section class="final">
+    <h2>Your next video is <span class="grad">one JSON away.</span></h2>
+    <div class="cta center">
+      <a class="btn primary" href="playground.html">Open the playground →</a>
+      <a class="btn ghost" href="https://github.com/LucianoDuca/vectyo-motion">Star on GitHub ★</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Made in Mendoza, Argentina by <a href="https://vectyo-landing-page.vercel.app">Vectyo</a>, an open community building with AI for small businesses.</p>
+  <p class="small">Code under the MIT License. The Vectyo name and logos are trademarks and are not covered by the MIT License. Animation by <a href="https://gsap.com">GSAP</a>.</p>
+</footer>
+
+<script>
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      navigator.clipboard.writeText(b.dataset.copy);
+      var t = b.querySelector('b'); t.textContent = 'Copied'; setTimeout(function () { t.textContent = 'Copy'; }, 1400);
+    });
+  });
+  var hero = document.querySelector('.hero-phone video'), snd = document.querySelector('.sound');
+  snd.addEventListener('click', function () { hero.muted = !hero.muted; snd.textContent = hero.muted ? '🔈 Sound on' : '🔊 Sound off'; if (!hero.muted) hero.play(); });
+  document.querySelectorAll('.gallery video').forEach(function (v) {
+    var f = v.parentNode;
+    f.addEventListener('mouseenter', function () { v.play(); });
+    f.addEventListener('mouseleave', function () { v.pause(); });
+  });
+  if ('IntersectionObserver' in window && matchMedia('(hover: none)').matches) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? e.target.play() : e.target.pause(); }); }, { threshold: .6 });
+    document.querySelectorAll('.gallery video').forEach(function (v) { io.observe(v); });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "Vectyo",
+  "description": "The house style of Vectyo: deep plum ink, electric blue and diagonal light beams.",
+  "background": "#1D1519", "text": "#FFFFFF", "primary": "#0057B8", "onPrimary": "#FFFFFF", "accent": "#CCDDF1",
+  "beam1": "#542F3C", "beam2": "#0057B8", "muted": "#A69EA2", "screen": "#241A1F",
+  "fontDisplay": "Sora", "fontBody": "Inter", "displayWeight": 600, "backdrop": "beams",
+  "brand": {
+    "name": "Vectyo",
+    "logo": { "horizontal": "vectyo/logo-horizontal.svg", "vertical": "vectyo/logo-vertical.svg", "mark": "vectyo/mark.svg" },
+    "signature": "vectyo · made with Vectyo Motion"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "title": "shipit — a CLI demo",
+  "format": "square",
+  "theme": "neon",
+  "brand": { "name": "shipit", "signature": "A sample brand made with Vectyo Motion" },
+  "scenes": [
+    { "type": "kinetic", "text": "Deploys should take *seconds*", "pace": 0.28 },
+    { "type": "code", "filename": "terminal", "speed": 26, "code": "$ npx shipit\n› building…   done in 2.1s\n› uploading…  12 files\n✓ live at https://demo.shipit.example" },
+    { "type": "list", "title": "Zero *config*", "items": [["Detects your framework"], ["Preview URL per branch"], ["Rollback in one command"]] },
+    { "type": "outro", "text": "Just\n*ship it*", "action": "npx shipit" }
+  ]
+}

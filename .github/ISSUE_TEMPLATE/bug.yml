@@ -1,0 +1,11 @@
+name: Bug report
+description: Something renders wrong or a command fails
+labels: [bug]
+body:
+  - type: textarea
+    attributes: { label: What happened?, description: "Include the command you ran and its output." }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Your video.json, description: "The smallest script that shows the problem.", render: json }
+  - type: input
+    attributes: { label: Version and OS, placeholder: "vmotion --version · Windows 11 / macOS 15 / Ubuntu 24.04" }

@@ -1,0 +1,77 @@
+{
+  "title": "Vectyo Motion — trailer",
+  "format": "vertical",
+  "theme": "vectyo",
+  "progress": true,
+  "scenes": [
+    {
+      "type": "kinetic",
+      "text": "What if your next video was just *JSON?*"
+    },
+    {
+      "type": "code",
+      "title": "Write the *script*",
+      "filename": "video.json",
+      "code": "{\n  \"theme\": \"midnight\",\n  \"format\": \"vertical\",\n  \"scenes\": [\n    { \"type\": \"title\",\n      \"text\": \"Hello *world*\" },\n    { \"type\": \"stats\",\n      \"items\": [[\"1\", \"JSON file\"]] }\n  ]\n}"
+    },
+    {
+      "type": "code",
+      "title": "Run *one* command",
+      "filename": "terminal",
+      "speed": 22,
+      "code": "$ vmotion render my-video\n✓ Soundtrack ready\n✓ video.mp4 (24.8 s, with audio)"
+    },
+    {
+      "type": "title",
+      "label": "and you get",
+      "text": "Motion graphics.\n*Ready to post.*",
+      "subtitle": "1080×1920, 30 fps, music and sound effects included."
+    },
+    {
+      "type": "list",
+      "title": "Everything is *built in*",
+      "items": [
+        [
+          "13 scene types",
+          "titles, stats, chats, code, devices, quotes…"
+        ],
+        [
+          "6 themes",
+          "or your own colours, fonts and logo"
+        ],
+        [
+          "4 formats",
+          "Reels, feed, square and YouTube"
+        ],
+        [
+          "Its own soundtrack",
+          "synthesised: no licensing headaches"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Made for *AI agents*",
+      "items": [
+        [
+          "Ask Claude for a script",
+          "it writes video.json for you"
+        ],
+        [
+          "Review the frames",
+          "vmotion frames shows every scene"
+        ],
+        [
+          "Export",
+          "MP4 and GIF, deterministic, frame by frame"
+        ]
+      ]
+    },
+    {
+      "type": "outro",
+      "label": "open source · MIT",
+      "text": "Make videos\nlike *code*",
+      "action": "pip install vectyo-motion"
+    }
+  ]
+}

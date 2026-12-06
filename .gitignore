@@ -1,0 +1,12 @@
+__pycache__/
+*.egg-info/
+build/
+dist/
+.venv/
+# generated next to each video
+video.html
+video.mp4
+video.gif
+*.silent.mp4
+frames.png
+audio/

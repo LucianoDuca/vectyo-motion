@@ -1,0 +1,7 @@
+{
+  "name": "Mono",
+  "description": "Pure black and white. No colour, no noise: just type and timing.",
+  "background": "#0A0A0A", "text": "#FFFFFF", "primary": "#FFFFFF", "onPrimary": "#0A0A0A", "accent": "#FFFFFF",
+  "beam1": "#333333", "beam2": "#777777", "muted": "#8A8A8A", "screen": "#141414",
+  "fontDisplay": "Inter Tight", "fontBody": "Inter", "displayWeight": 800, "emphasis": "italic", "backdrop": "solid"
+}

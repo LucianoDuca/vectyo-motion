@@ -1,0 +1,9 @@
+name: Idea or new scene type
+description: Suggest a scene, a theme or a feature
+labels: [idea]
+body:
+  - type: textarea
+    attributes: { label: What would you like to make?, description: "Describe the video, or link a reference." }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: How could it look in video.json?, render: json }

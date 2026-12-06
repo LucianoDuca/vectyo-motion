@@ -1,0 +1,7 @@
+{
+  "name": "Sunset",
+  "description": "Warm coral and gold over dark wine. Made for food, events and lifestyle brands.",
+  "background": "#1A0B14", "text": "#FFF7EF", "primary": "#FF5E3A", "onPrimary": "#1A0B14", "accent": "#FFC371",
+  "beam1": "#FF2E63", "beam2": "#FF9A3C", "muted": "#B39AA5", "screen": "#24111C",
+  "fontDisplay": "Syne", "fontBody": "Inter", "displayWeight": 800, "backdrop": "beams"
+}

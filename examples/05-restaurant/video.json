@@ -1,0 +1,17 @@
+{
+  "title": "Brasa — weekend menu",
+  "format": "vertical",
+  "theme": "sunset",
+  "progress": true,
+  "brand": { "name": "BRASA", "tagline": "parrilla", "signature": "A sample brand made with Vectyo Motion" },
+  "scenes": [
+    { "type": "intro", "label": "this weekend", "text": "Fire, smoke\nand *friends*" },
+    { "type": "screens", "items": [
+      { "title": "Book your *table*", "text": "Two taps, no calls.", "frame": "phone",
+        "html": "<div class='ui-nav'><span class='ui-mini'>Brasa</span><span class='ui-avatar'>B</span></div><div class='ui-hello'>Saturday<b>Table for 4</b></div><div class='ui-center'><span class='ui-chip'>20:00</span><span class='ui-chip'>20:30</span><span class='ui-chip'>21:00</span><span class='ui-chip'>21:30</span></div><div class='ui-grid' style='margin-top:14px'><div>Terrace</div><div>By the grill</div></div><div class='ui-btn'>Confirm booking</div>" }
+    ] },
+    { "type": "stats", "items": [["12", "hours of slow-cooked ribs", "since 8 a.m. on the grill"]] },
+    { "type": "list", "title": "On the *menu*", "items": [["Smoked ribs", "12 hours, wood-fired"], ["Grilled provoleta", "with chimichurri"], ["Flan", "with dulce de leche"]] },
+    { "type": "outro", "text": "Saturday,\n*we light it up*", "action": "Book a table" }
+  ]
+}

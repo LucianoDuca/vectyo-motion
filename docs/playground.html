@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playground — Vectyo Motion</title>
+<meta name="description" content="Edit a Vectyo Motion script and watch the video update live in your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 113 90'%3E%3Cpath fill='%23CCDDF1' d='M0 0h40l37 45-37 45H0l37-45zM52 0h24l37 45-37 45H52l37-45z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+  body { height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+  .pg { flex: 1; display: grid; grid-template-columns: minmax(380px, 1fr) 1.15fr; min-height: 0; }
+  .left { display: flex; flex-direction: column; border-right: 1px solid var(--line); min-height: 0; }
+  .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+  .bar label { font-size: 12px; color: var(--dim); text-transform: uppercase; letter-spacing: .12em; display: flex; flex-direction: column; gap: 4px; }
+  select, .mini { background: #15131a; color: var(--ink); border: 1px solid #2b2731; border-radius: 10px; padding: 8px 10px; font: 500 14px Inter; }
+  .mini { cursor: pointer; align-self: flex-end; }
+  .mini:hover { border-color: #4a4352; }
+  textarea { flex: 1; resize: none; border: 0; outline: 0; background: #0d0c10; color: #e8e6ee; padding: 20px; font: 400 13.5px/1.6 'JetBrains Mono', monospace; tab-size: 2; min-height: 0; }
+  .status { padding: 10px 18px; font: 500 13px 'JetBrains Mono', monospace; border-top: 1px solid var(--line); color: #3ddc97; min-height: 40px; }
+  .status.err { color: #ff8f8f; }
+  .right { position: relative; background: radial-gradient(circle at 50% 40%, #1a1520, #0b0a0d 70%); min-height: 0; }
+  iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .hint { position: absolute; right: 16px; top: 14px; z-index: 2; font-size: 12px; color: var(--dim); background: rgba(0,0,0,.5); padding: 6px 10px; border-radius: 8px; pointer-events: none; }
+  @media (max-width: 900px) { body { height: auto; overflow: auto; } .pg { grid-template-columns: 1fr; } .left { height: 60vh; } .right { height: 80vh; } }
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="./"><svg viewBox="0 0 113 90" aria-hidden="true"><path d="M0 0h40l37 45-37 45H0l37-45zM52 0h24l37 45-37 45H52l37-45z"/></svg><span>Vectyo Motion</span></a>
+  <nav><a href="./">Home</a><a href="./#gallery">Gallery</a><a class="gh" href="https://github.com/LucianoDuca/vectyo-motion">GitHub ↗</a></nav>
+</header>
+<div class="pg">
+  <div class="left">
+    <div class="bar">
+      <label>Example<select id="ex"></select></label>
+      <label>Theme<select id="theme"></select></label>
+      <label>Format<select id="fmt"><option>vertical</option><option>portrait</option><option>square</option><option>landscape</option></select></label>
+      <button class="mini" id="copy" type="button">Copy JSON</button>
+      <button class="mini" id="dl" type="button">Download video.json</button>
+    </div>
+    <textarea id="code" spellcheck="false" aria-label="video.json"></textarea>
+    <div class="status" id="status">Loading…</div>
+  </div>
+  <div class="right">
+    <div class="hint">Space = play / pause · drag the bar to scrub</div>
+    <iframe id="view" title="Video preview"></iframe>
+  </div>
+</div>
+<script src="vm/player.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var code = $('code'), status = $('status'), view = $('view'), ex = $('ex'), th = $('theme'), fmt = $('fmt');
+  var timer;
+  function setStatus(msg, err) { status.textContent = msg; status.className = 'status' + (err ? ' err' : ''); }
+  function parse() { return JSON.parse(code.value); }
+  function run() {
+    var s;
+    try { s = parse(); } catch (e) { setStatus('JSON error: ' + e.message, true); return; }
+    if (typeof s.theme === 'string') th.value = s.theme;
+    fmt.value = s.format || 'vertical';
+    VMPlayer.render(view, s).then(function () { setStatus('✓ ' + (s.scenes || []).length + ' scenes · ' + (s.format || 'vertical') + ' · ' + (typeof s.theme === 'string' ? s.theme : 'custom theme')); })
+      .catch(function (e) { setStatus(e.message, true); });
+  }
+  function load(name, examples) { code.value = JSON.stringify(examples[name], null, 2); run(); }
+  function patch(key, value) { try { var s = parse(); s[key] = value; code.value = JSON.stringify(s, null, 2); run(); } catch (e) { setStatus('Fix the JSON first: ' + e.message, true); } }
+  Promise.all([VMPlayer.examples(), VMPlayer.themes()]).then(function (r) {
+    var examples = r[0], themes = r[1];
+    Object.keys(examples).forEach(function (k) { ex.add(new Option(examples[k].title || k, k)); });
+    Object.keys(themes).forEach(function (k) { th.add(new Option(themes[k].name || k, k)); });
+    var start = (location.hash.slice(1) && examples[location.hash.slice(1)]) ? location.hash.slice(1) : Object.keys(examples)[0];
+    ex.value = start; load(start, examples);
+    ex.onchange = function () { location.hash = ex.value; load(ex.value, examples); };
+  });
+  th.onchange = function () { patch('theme', th.value); };
+  fmt.onchange = function () { patch('format', fmt.value); };
+  code.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(run, 450); });
+  code.addEventListener('keydown', function (e) {
+    if (e.key === 'Tab') { e.preventDefault(); var a = code.selectionStart; code.setRangeText('  ', a, code.selectionEnd, 'end'); }
+  });
+  $('copy').onclick = function () { navigator.clipboard.writeText(code.value); setStatus('✓ Copied to the clipboard'); };
+  $('dl').onclick = function () {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([code.value], { type: 'application/json' }));
+    a.download = 'video.json'; a.click();
+  };
+})();
+</script>
+</body>
+</html>
